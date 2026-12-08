@@ -7,7 +7,8 @@ category: Finance · Self-hosted
 summary: A personal portfolio tracker on your own server. Prices, dividends and exchange rates update automatically.
 lead: A portfolio tracker for your own server that calculates returns transparently – across several accounts and currencies.
 stack: [TypeScript, Next.js, Prisma, PostgreSQL, Docker]
-availability: For personal use · private project
+availability: Closed beta · available soon
+status: Closed Beta · Available soon
 image: ../../../assets/projects/sh-dashboard.jpg
 imageAlt: StockHarbor dashboard with portfolio value, allocation and top movers
 gallery:
@@ -32,4 +33,4 @@ features:
     text: Prices, dividends and exchange rates are fetched regularly in the background.
 ---
 
-StockHarbor is my personal replacement for cloud portfolio services. Its calculations are covered by unit tests and can be checked by hand at any time.
+StockHarbor is an alternative to cloud portfolio services: your data stays on your own server. Its calculations are covered by unit tests and can be checked by hand at any time.

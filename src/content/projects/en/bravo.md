@@ -1,13 +1,14 @@
 ---
 title: BRAVO
 order: 1
-color: "#FF6B35"
+color: "#C6F01E"
 ink: dark
 category: Sports · Web & Mobile
 summary: Training planning for endurance athletes. Build plans, log activities and track progress by zones and training load.
 lead: A platform for endurance athletes that brings planning, analysis and community together – self-hosted, on the web and on your phone.
 stack: [TypeScript, Next.js, Expo, Fastify, PostgreSQL]
-availability: In development · private project
+availability: Closed beta · available soon
+status: Closed Beta · Available soon
 image: ../../../assets/projects/br-analysis.jpg
 imageAlt: BRAVO analysis showing fitness, fatigue and form over six weeks
 gallery:
@@ -32,4 +33,4 @@ features:
     text: German and English, light and dark mode, in the browser and as an app.
 ---
 
-I'm building BRAVO because I want to plan and analyse my own training in one place – without handing my data to a big platform. It runs on its own server and can be shared with invited athletes.
+BRAVO brings training planning and analysis together in one place – without handing your data to a big platform. It runs on its own server and can be shared with invited athletes.

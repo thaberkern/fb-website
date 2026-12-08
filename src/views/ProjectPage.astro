@@ -19,7 +19,10 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     <section class:list={['hero', `on-${d.ink}`]} style={`background:${d.color}`}>
       <div class="text">
         <a class="back" href={routes.projects[lang]}>← {t('project.back')}</a>
-        <span class="pill">{d.category}</span>
+        <div class="pills">
+      <span class="pill">{d.category}</span>
+      {d.status && <span class="pill status"><span class="dot" aria-hidden="true"></span>{d.status}</span>}
+    </div>
         <h1>{d.title}</h1>
         <p class="lead">{d.lead}</p>
         {(d.install || d.repo) && (

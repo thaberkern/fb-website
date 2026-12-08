@@ -10,7 +10,10 @@ const t = useTranslations(lang);
 ---
 <article class:list={['card', `on-${d.ink}`, { featured }]} style={`background:${d.color}`}>
   <div class="text">
-    <span class="pill">{d.category}</span>
+    <div class="pills">
+      <span class="pill">{d.category}</span>
+      {d.status && <span class="pill status"><span class="dot" aria-hidden="true"></span>{d.status}</span>}
+    </div>
     <h3>{d.title}</h3>
     <p>{d.summary}</p>
     <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href={projectUrl(lang, project.slug)}>

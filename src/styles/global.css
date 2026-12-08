@@ -8,7 +8,7 @@
   --line: #e6e6eb;
   --soft: #f1f1f4;
   --bg: #ffffff;
-  --bravo: #ff6b35;
+  --bravo: #c6f01e;
   --stockharbor: #0e7c7b;
   --taskmage: #5b3fd6;
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -132,7 +132,39 @@ img {
   border: 1.5px solid currentColor;
 }
 
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill .dot { animation: none; }
+}
+
 .on-dark {
+  color: var(--ink);
+}
+.on-dark .pill.status {
+  background: var(--ink);
+  color: #fff;
+}
+.on-light .pill.status {
+  background: #fff;
   color: var(--ink);
 }
 .on-dark .pill {

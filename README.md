@@ -44,9 +44,13 @@ Sobald die erste Datei existiert, zeigt die Seite „Publikationen“ sie an, un
 
 ## Aufbau
 
-- `/` leitet nach Browsersprache auf `/de/` oder `/en/` weiter.
 - `src/views/` enthält die Seiten, `src/pages/de` und `src/pages/en` binden sie mit der Sprache ein.
-- Schriften (Bricolage Grotesque, Inter) werden selbst ausgeliefert – keine Anfragen an Google, keine Cookies.
+- Schriften (Bricolage Grotesque, Inter) werden selbst ausgeliefert – keine Anfragen an Google, kein Tracking.
+- **Sprache:** `/` leitet nach Sprache weiter – zuerst nach der gemerkten Wahl (Cookie `lang`, gesetzt nur beim Klick
+  auf DE/EN), sonst nach der bevorzugten Browsersprache (`Accept-Language`), sonst Englisch. Dieselbe Regel steht an drei
+  Stellen und muss bei Änderungen überall angepasst werden: `public/.htaccess` (Apache, z.B. goneo),
+  `deploy/nginx.conf` (Docker) und `src/pages/index.astro` (Rückfall im Browser). Alle anderen Seiten bleiben statisch
+  und werden nie umgeleitet.
 
 ## Auf den eigenen Server bringen
 

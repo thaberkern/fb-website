@@ -7,7 +7,8 @@ category: Finanzen · Self-hosted
 summary: Persönlicher Portfolio-Tracker auf dem eigenen Server. Kurse, Dividenden und Wechselkurse laufen automatisch ein.
 lead: Ein Portfolio-Tracker für den eigenen Server, der Renditen nachvollziehbar rechnet – über mehrere Depots und Währungen.
 stack: [TypeScript, Next.js, Prisma, PostgreSQL, Docker]
-availability: Für den persönlichen Gebrauch · privates Projekt
+availability: Closed Beta · bald verfügbar
+status: Closed Beta · Bald verfügbar
 image: ../../../assets/projects/sh-dashboard.jpg
 imageAlt: StockHarbor-Dashboard mit Depotwert, Aufteilung und Top-Movern
 gallery:
@@ -32,4 +33,4 @@ features:
     text: Kurse, Dividenden und Wechselkurse werden regelmäßig im Hintergrund geladen.
 ---
 
-StockHarbor ist mein persönlicher Ersatz für Portfolio-Dienste in der Cloud. Die Berechnungen sind mit Unit-Tests abgesichert und lassen sich jederzeit nachrechnen.
+StockHarbor ist eine Alternative zu Portfolio-Diensten in der Cloud: Die Daten bleiben auf dem eigenen Server. Die Berechnungen sind mit Unit-Tests abgesichert und lassen sich jederzeit nachrechnen.

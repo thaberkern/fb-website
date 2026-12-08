@@ -25,7 +25,7 @@ export const ui = {
     'skip': 'Zum Inhalt springen',
     'home.title': 'Kleine Bits.\nFantastische Software.',
     'home.lead':
-      'Ich bin Timo Haberkern. Ich baue Apps für Sport, Finanzen und Produktivität – und erzähle hier, warum.',
+      'Apps für Sport, Finanzen und Produktivität – entstanden aus echtem Bedarf und hier im Detail vorgestellt.',
     'home.projectsHeading': 'Projekte',
     'project.more': 'Mehr über',
     'project.back': 'Alle Projekte',
@@ -40,7 +40,7 @@ export const ui = {
     'pubs.title': 'Bücher & Papers',
     'pubs.lead':
       'Veröffentlichte Bücher und wissenschaftliche Arbeiten – mit Kurzbeschreibung und Links.',
-    'pubs.teaser': 'Bald findest du hier meine veröffentlichten Bücher und wissenschaftlichen Arbeiten.',
+    'pubs.teaser': 'Bald erscheinen hier veröffentlichte Bücher und wissenschaftliche Arbeiten.',
     'pubs.soon': 'Kommt bald',
     'pubs.books': 'Bücher',
     'pubs.papers': 'Papers',
@@ -60,7 +60,7 @@ export const ui = {
     'skip': 'Skip to content',
     'home.title': 'Small bits.\nFantastic software.',
     'home.lead':
-      "I'm Timo Haberkern. I build apps for sports, finance and productivity – and explain why here.",
+      'Apps for sports, finance and productivity – born from real needs and presented here in detail.',
     'home.projectsHeading': 'Projects',
     'project.more': 'About',
     'project.back': 'All projects',
@@ -74,7 +74,7 @@ export const ui = {
     'project.screenshot': 'Screenshot coming soon',
     'pubs.title': 'Books & papers',
     'pubs.lead': 'Published books and research papers – with a short summary and links.',
-    'pubs.teaser': 'My published books and research papers will be listed here soon.',
+    'pubs.teaser': 'Published books and research papers will be listed here soon.',
     'pubs.soon': 'Coming soon',
     'pubs.books': 'Books',
     'pubs.papers': 'Papers',

@@ -1,5 +1,6 @@
 ---
-// Startseite ohne Sprache: leitet nach Browsersprache weiter (Deutsch → /de/, sonst /en/).
+// Startseite ohne Sprache. Normalerweise leitet schon der Server weiter (.htaccess bzw. nginx);
+// diese Seite ist der Rückfall, falls das nicht greift.
 ---
 <!doctype html>
 <html lang="de">
@@ -11,9 +12,12 @@
     <link rel="alternate" hreflang="de" href="https://www.fantastic-bits.de/de/" />
     <link rel="alternate" hreflang="en" href="https://www.fantastic-bits.de/en/" />
     <script is:inline>
-      var langs = navigator.languages || [navigator.language || ''];
-      var de = langs.some(function (l) { return /^de\b/i.test(l); });
-      location.replace(de ? '/de/' : '/en/');
+      // Gleiche Regel wie in .htaccess und nginx.conf:
+      // 1. gemerkte Wahl (Cookie "lang"), 2. bevorzugte Browsersprache, 3. Englisch
+      var m = document.cookie.match(/(?:^|;\s*)lang=(de|en)\b/);
+      var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      var lang = m ? m[1] : /^de\b/i.test(first) ? 'de' : 'en';
+      location.replace('/' + lang + '/');
     </script>
     <noscript><meta http-equiv="refresh" content="0; url=/de/" /></noscript>
   </head>

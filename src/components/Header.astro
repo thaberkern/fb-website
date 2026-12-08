@@ -29,12 +29,21 @@ const links = [
       </ul>
     </div>
     <div class="lang" role="group" aria-label={t('nav.switch')}>
-      <a href={lang === 'de' ? Astro.url.pathname : altPath} aria-current={lang === 'de' ? 'true' : undefined} lang="de" hreflang="de">DE</a>
-      <a href={lang === 'en' ? Astro.url.pathname : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en" hreflang="en">EN</a>
+      <a href={lang === 'de' ? Astro.url.pathname : altPath} aria-current={lang === 'de' ? 'true' : undefined} lang="de" hreflang="de" data-set-lang="de">DE</a>
+      <a href={lang === 'en' ? Astro.url.pathname : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en" hreflang="en" data-set-lang="en">EN</a>
     </div>
   </nav>
 </header>
 <script>
+  // Sprachwahl merken: Cookie "lang" (de|en), nur nach Klick auf DE/EN.
+  // Der Server (bzw. die Startseite) leitet "/" damit künftig in diese Sprache.
+  document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `lang=${a.dataset.setLang}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    });
+  });
+
   // Mobilmenü: auf- und zuklappen, mit Escape oder Linkwahl schließen
   document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
     const button = menu.querySelector('button')!;

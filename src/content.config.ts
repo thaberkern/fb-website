@@ -24,6 +24,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     /** z.B. "Open Source · MIT" oder "In Entwicklung · nicht öffentlich" */
     availability: z.string(),
+    /** Optionales Status-Abzeichen auf Karte und Projektseite, z.B. "Closed Beta · Bald verfügbar" */
+    status: z.string().optional(),
     repo: z.string().url().optional(),
     install: z
       .array(z.object({ label: z.string(), code: z.string() }))

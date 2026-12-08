@@ -1,13 +1,14 @@
 ---
 title: BRAVO
 order: 1
-color: "#FF6B35"
+color: "#C6F01E"
 ink: dark
 category: Sport · Web & Mobile
 summary: Trainingsplanung für Ausdauersportler. Pläne erstellen, Aktivitäten erfassen und den Fortschritt über Zonen und Belastung verfolgen.
 lead: Eine Plattform für Ausdauersportler, die Planung, Analyse und Austausch an einem Ort zusammenbringt – selbst gehostet, im Web und auf dem Handy.
 stack: [TypeScript, Next.js, Expo, Fastify, PostgreSQL]
-availability: In Entwicklung · privates Projekt
+availability: Closed Beta · bald verfügbar
+status: Closed Beta · Bald verfügbar
 image: ../../../assets/projects/br-analysis.jpg
 imageAlt: BRAVO-Analyse mit Fitness, Ermüdung und Form der letzten sechs Wochen
 gallery:
@@ -32,4 +33,4 @@ features:
     text: Deutsch und Englisch, helles und dunkles Design, im Browser und als App.
 ---
 
-BRAVO entsteht, weil ich mein eigenes Training an einem Ort planen und auswerten möchte – ohne meine Daten an einen großen Anbieter abzugeben. Die Plattform läuft auf einem eigenen Server und kann mit eingeladenen Sportlerinnen und Sportlern geteilt werden.
+BRAVO bringt Planung und Auswertung des Trainings an einem Ort zusammen – ohne die eigenen Daten an einen großen Anbieter abzugeben. Die Plattform läuft auf einem eigenen Server und kann mit eingeladenen Sportlerinnen und Sportlern geteilt werden.
