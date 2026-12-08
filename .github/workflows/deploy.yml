@@ -1,0 +1,109 @@
+# Baut die Seite und lädt dist/ per FTPS (oder SFTP) auf den goneo-Webspace.
+#
+# Einrichtung (einmalig, siehe README → „Deploy zu goneo“):
+#   Secrets:   GONEO_HOST, GONEO_USER, GONEO_PASSWORD
+#              (nur bei SFTP zusätzlich GONEO_KNOWN_HOSTS)
+#   Variablen: GONEO_PATH      Zielverzeichnis auf dem Server, z. B. /fantastic-bits.de
+#              GONEO_PROTOCOL  ftps (Standard) oder sftp
+#
+# Achtung: Der Upload spiegelt dist/ exakt – Dateien im Zielverzeichnis, die
+# nicht im Build vorkommen, werden gelöscht. GONEO_PATH muss daher ein
+# Verzeichnis sein, das ausschließlich diese Webseite enthält.
+
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Nur anzeigen, was hochgeladen/gelöscht würde'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Seite bauen
+        run: npm run build
+
+      - name: Build prüfen
+        run: |
+          test -f dist/de/index.html
+          test -f dist/en/index.html
+          test -f dist/.htaccess
+
+      - name: lftp installieren
+        if: github.event_name != 'pull_request'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Auf goneo hochladen
+        if: github.event_name != 'pull_request'
+        env:
+          GONEO_HOST: ${{ secrets.GONEO_HOST }}
+          GONEO_USER: ${{ secrets.GONEO_USER }}
+          LFTP_PASSWORD: ${{ secrets.GONEO_PASSWORD }}
+          GONEO_KNOWN_HOSTS: ${{ secrets.GONEO_KNOWN_HOSTS }}
+          GONEO_PATH: ${{ vars.GONEO_PATH }}
+          GONEO_PROTOCOL: ${{ vars.GONEO_PROTOCOL }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          : "${GONEO_HOST:?Secret GONEO_HOST fehlt}"
+          : "${GONEO_USER:?Secret GONEO_USER fehlt}"
+          : "${LFTP_PASSWORD:?Secret GONEO_PASSWORD fehlt}"
+          : "${GONEO_PATH:?Variable GONEO_PATH fehlt}"
+
+          case "${GONEO_PROTOCOL:-ftps}" in
+            ftps)
+              url="ftp://${GONEO_HOST}"
+              settings="set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;"
+              ;;
+            sftp)
+              : "${GONEO_KNOWN_HOSTS:?Secret GONEO_KNOWN_HOSTS fehlt (Ausgabe von ssh-keyscan)}"
+              install -d -m 700 ~/.ssh
+              printf '%s\n' "$GONEO_KNOWN_HOSTS" > ~/.ssh/known_hosts
+              url="sftp://${GONEO_HOST}"
+              settings="set sftp:auto-confirm no;"
+              ;;
+            *)
+              echo "::error::GONEO_PROTOCOL muss ftps oder sftp sein" >&2
+              exit 1
+              ;;
+          esac
+
+          dry=""
+          if [ "${DRY_RUN:-false}" = "true" ]; then dry="--dry-run"; fi
+
+          lftp --env-password -u "$GONEO_USER" "$url" <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 3
+          set net:timeout 30
+          set net:reconnect-interval-base 5
+          ${settings}
+          mirror --reverse --delete --verbose --parallel=4 ${dry} \
+            --exclude-glob .well-known/ \
+            dist/ "${GONEO_PATH}"
+          bye
+          EOF

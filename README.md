@@ -52,7 +52,47 @@ Sobald die erste Datei existiert, zeigt die Seite „Publikationen“ sie an, un
   `deploy/nginx.conf` (Docker) und `src/pages/index.astro` (Rückfall im Browser). Alle anderen Seiten bleiben statisch
   und werden nie umgeleitet.
 
-## Auf den eigenen Server bringen
+## Deploy zu goneo (GitHub Action)
+
+`.github/workflows/deploy.yml` baut die Seite bei jedem Push auf `main` und spiegelt `dist/` per **FTPS**
+(FTP mit TLS, Zertifikat wird geprüft) oder **SFTP** auf den goneo-Webspace. Bei Pull Requests wird nur
+gebaut, nicht hochgeladen. Von Hand starten: GitHub → *Actions* → *Build & Deploy* → *Run workflow*; mit
+*Nur anzeigen…* (Dry Run) sieht man vorab, was hochgeladen und gelöscht würde.
+
+> **Achtung:** Der Upload löscht im Zielverzeichnis alles, was nicht im Build steht (außer `.well-known/`).
+> `GONEO_PATH` muss deshalb ein Verzeichnis sein, das nur diese Seite enthält – am besten ein eigener
+> FTP-Benutzer, der auf genau dieses Verzeichnis beschränkt ist. Beim ersten Mal den Dry Run nutzen.
+
+**Einmalig einrichten** (GitHub → *Settings* → *Secrets and variables* → *Actions*, oder mit `gh`):
+
+| Name | Art | Inhalt |
+| --- | --- | --- |
+| `GONEO_HOST` | Secret | FTP-/SFTP-Server laut goneo-Kundencenter |
+| `GONEO_USER` | Secret | FTP-Benutzer |
+| `GONEO_PASSWORD` | Secret | Passwort des FTP-Benutzers |
+| `GONEO_PATH` | Variable | Zielverzeichnis, z.B. `/fantastic-bits.de` (Dokumentenwurzel der Domain) |
+| `GONEO_PROTOCOL` | Variable | `ftps` (Standard) oder `sftp` (ab goneo-Tarif mit SSH) |
+| `GONEO_KNOWN_HOSTS` | Secret | nur für SFTP: Ausgabe von `ssh-keyscan <host>` |
+
+```bash
+gh secret set GONEO_HOST
+```
+
+```bash
+gh secret set GONEO_USER
+```
+
+```bash
+gh secret set GONEO_PASSWORD
+```
+
+```bash
+gh variable set GONEO_PATH --body "/fantastic-bits.de"
+```
+
+`gh secret set` fragt den Wert verdeckt ab, er landet so nicht in der Shell-History.
+
+## Alternativ: eigener Server mit Docker
 
 Die Seite läuft als kleiner Docker-Container (nginx, ohne root, schreibgeschützt) auf `127.0.0.1:8080`.
 HTTPS übernimmt der Reverse Proxy davor.
