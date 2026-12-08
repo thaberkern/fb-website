@@ -1,0 +1,79 @@
+---
+import Logo from './Logo.astro';
+import { routes, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Pfad derselben Seite in der anderen Sprache */
+  altPath: string;
+  active?: 'projects' | 'publications';
+}
+const { lang, altPath, active } = Astro.props;
+const t = useTranslations(lang);
+const links = [
+  { key: 'projects', href: routes.projects[lang], label: t('nav.projects') },
+  { key: 'publications', href: routes.publications[lang], label: t('nav.publications') },
+] as const;
+---
+<header class="wrap header">
+  <Logo href={routes.home[lang]} />
+  <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+    <div class="menu" data-menu>
+      <button type="button" class="toggle" aria-expanded="false" aria-controls="nav-links" aria-label={t('nav.menu')}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <ul id="nav-links">
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="lang" role="group" aria-label={t('nav.switch')}>
+      <a href={lang === 'de' ? Astro.url.pathname : altPath} aria-current={lang === 'de' ? 'true' : undefined} lang="de" hreflang="de">DE</a>
+      <a href={lang === 'en' ? Astro.url.pathname : altPath} aria-current={lang === 'en' ? 'true' : undefined} lang="en" hreflang="en">EN</a>
+    </div>
+  </nav>
+</header>
+<script>
+  // Mobilmenü: auf- und zuklappen, mit Escape oder Linkwahl schließen
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
+    const button = menu.querySelector('button')!;
+    const set = (open: boolean) => {
+      menu.toggleAttribute('data-open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => set(!menu.hasAttribute('data-open')));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) set(false);
+    });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { set(false); button.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target as Node)) set(false);
+    });
+  });
+</script>
+<style>
+  .header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+  nav { display: flex; align-items: center; gap: 8px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 500; font-size: 15px; }
+  ul a:hover, ul a[aria-current='page'] { background: var(--soft); }
+  .toggle { display: none; }
+  .lang { display: flex; background: var(--soft); border-radius: 999px; padding: 4px; margin-left: 8px; }
+  .lang a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--subtle); }
+  .lang a[aria-current='true'] { background: var(--ink); color: #fff; }
+
+  @media (max-width: 760px) {
+    nav { flex-direction: row-reverse; }
+    .menu { position: relative; }
+    .toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; }
+    .menu[data-open] .toggle { background: var(--soft); }
+    ul { display: none; }
+    .menu[data-open] ul { display: flex; }
+    ul { position: absolute; right: 0; top: 52px; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 8px; min-width: 220px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.08); z-index: 5; }
+    ul a { width: 100%; }
+    .lang { margin-left: 0; }
+  }
+</style>

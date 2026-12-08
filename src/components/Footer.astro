@@ -1,0 +1,23 @@
+---
+import { routes, useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<footer>
+  <div class="wrap inner">
+    <span>© {new Date().getFullYear()} fantastic-bits.de</span>
+    <ul>
+      <li><a href={routes.imprint[lang]}>{t('footer.imprint')}</a></li>
+      <li><a href={routes.privacy[lang]}>{t('footer.privacy')}</a></li>
+      <li><a href="https://github.com/thaberkern">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--line); margin-top: 32px; }
+  .inner { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding-block: 28px; font-size: 14px; color: var(--subtle); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  a { display: inline-flex; min-height: 44px; align-items: center; }
+  a:hover { color: var(--ink); }
+</style>

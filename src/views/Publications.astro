@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, useTranslations, type Lang } from '../i18n/ui';
+import { getPublications } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const pubs = await getPublications(lang);
+const books = pubs.filter((p) => p.data.kind === 'book');
+const papers = pubs.filter((p) => p.data.kind === 'paper');
+---
+<Base lang={lang} title={t('pubs.title')} description={t('pubs.lead')} altPath={routes.publications[other]} active="publications">
+  <section class="wrap head">
+    <h1>{t('pubs.title')}</h1>
+    <p>{pubs.length ? t('pubs.lead') : t('pubs.teaser')}</p>
+  </section>
+
+  {pubs.length === 0 && (
+    <section class="wrap"><div class="soon"><span class="badge">{t('pubs.soon')}</span></div></section>
+  )}
+
+  {books.length > 0 && (
+    <section class="wrap block">
+      <h2>{t('pubs.books')}</h2>
+      <div class="books">
+        {books.map((b) => (
+          <article class="book">
+            {b.data.cover ? <img src={b.data.cover} alt="" class="cover" loading="lazy" /> : <div class="cover" aria-hidden="true"></div>}
+            <div class="info">
+              <p class="meta">{b.data.venue} · {b.data.year}</p>
+              <h3>{b.data.title}</h3>
+              {b.data.summary && <p class="summary">{b.data.summary}</p>}
+              <div class="links">
+                {b.data.links.map((l, i) => <a class:list={['btn', i === 0 ? 'btn-dark' : 'btn-light']} href={l.url}>{l.label}</a>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {papers.length > 0 && (
+    <section class="wrap block">
+      <h2>{t('pubs.papers')}</h2>
+      <ol class="papers">
+        {papers.map((p) => (
+          <li>
+            <span class="year">{p.data.year}</span>
+            <div>
+              <h3>{p.data.title}</h3>
+              <p class="meta">{p.data.authors && <>{p.data.authors} · </>}<em>{p.data.venue}</em></p>
+              {p.data.summary && <p class="summary">{p.data.summary}</p>}
+              <div class="plinks">{p.data.links.map((l) => <a href={l.url}>{l.label}</a>)}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+</Base>
+<style>
+  .head { padding-top: 64px; }
+  h1 { font-size: clamp(44px, 7vw, 72px); letter-spacing: -0.03em; line-height: 1; }
+  .head p { margin-top: 20px; max-width: 620px; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
+  .soon { margin-top: 40px; background: var(--soft); border-radius: var(--radius-lg); padding: 48px; }
+  .badge { background: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+  .block { padding-top: 56px; }
+  h2 { font-size: 32px; margin-bottom: 24px; }
+  .books { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px; }
+  .book { background: var(--soft); border-radius: var(--radius-lg); padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; }
+  .cover { width: 150px; height: 210px; object-fit: cover; border-radius: 6px 12px 12px 6px; background: var(--ink); flex: 0 0 auto; }
+  .info { flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; }
+  .meta { font-size: 14px; color: var(--subtle); }
+  h3 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .summary { color: var(--muted); font-size: 15px; }
+  .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .papers { list-style: none; margin: 0; padding: 0; }
+  .papers li { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .year { flex: 0 0 72px; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--subtle); }
+  .papers li > div { flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px; }
+  .plinks { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; font-size: 14px; font-weight: 600; }
+  .plinks a { border-bottom: 2px solid var(--taskmage); }
+</style>

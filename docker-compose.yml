@@ -1,0 +1,15 @@
+# Liefert die Seite auf 127.0.0.1:${WEB_PORT} aus. HTTPS macht der Reverse Proxy davor
+# (Caddy, nginx oder Traefik, siehe README).
+name: fantastic-bits
+services:
+  web:
+    image: fantastic-bits:${IMAGE_TAG:-latest}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

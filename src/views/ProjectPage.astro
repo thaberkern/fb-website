@@ -1,0 +1,148 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { projectUrl, routes, useTranslations, type Lang } from '../i18n/ui';
+import { getProjects, type Project } from '../lib/content';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project } = Astro.props;
+const d = project.data;
+const t = useTranslations(lang);
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const { Content } = await render(project);
+const all = await getProjects(lang);
+const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
+---
+<Base lang={lang} title={d.title} description={d.summary} altPath={projectUrl(other, project.slug)} active="projects">
+  <div class="wrap">
+    <section class:list={['hero', `on-${d.ink}`]} style={`background:${d.color}`}>
+      <div class="text">
+        <a class="back" href={routes.projects[lang]}>← {t('project.back')}</a>
+        <span class="pill">{d.category}</span>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.lead}</p>
+        {(d.install || d.repo) && (
+          <div class="actions">
+            {d.install && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href="#install">{t('project.install')}</a>}
+            {d.repo && <a class="btn btn-outline" href={d.repo}>{t('project.github')}</a>}
+          </div>
+        )}
+      </div>
+      <div class="media">
+        {d.image ? (
+          <Image src={d.image} alt={d.imageAlt ?? ''} widths={[640, 1000, 1400]} sizes="(max-width: 860px) 100vw, 560px" class="shot" loading="eager" />
+        ) : d.terminal ? (
+          <pre class="terminal" aria-label={`${d.title} – Terminal`}>{d.terminal}</pre>
+        ) : (
+          <div class="placeholder">{t('project.screenshot')}</div>
+        )}
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap block">
+    <div class="intro"><Content /></div>
+  </section>
+
+  {d.gallery.length > 0 && (
+    <section class="wrap block">
+      <div class="gallery">
+        {d.gallery.map((g) => (
+          <figure>
+            <a href={g.src.src} aria-label={g.alt}>
+              <Image src={g.src} alt={g.alt} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 100vw, 580px" />
+            </a>
+            <figcaption>{g.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap block">
+    <h2 class="section-title">{t('project.features', { title: d.title })}</h2>
+    <ul class="features">
+      {d.features.map((f) => (
+        <li><h3>{f.title}</h3><p>{f.text}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  {d.install && (
+    <section id="install" class="wrap block install">
+      <div>
+        <h2 class="section-title">{t('project.install')}</h2>
+        <p class="muted">{t('project.installLead')}</p>
+      </div>
+      <div class="cmds">
+        {d.install.map((i) => (
+          <div>
+            <p class="label">{i.label}</p>
+            <pre><code>{i.code}</code></pre>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="wrap block">
+    <div class="facts">
+      <dl>
+        <div><dt>{t('project.stack')}</dt><dd>{d.stack.join(' · ')}</dd></div>
+        <div><dt>{t('project.availability')}</dt><dd>{d.availability}</dd></div>
+      </dl>
+      {next && next.slug !== project.slug && (
+        <a class="next" href={projectUrl(lang, next.slug)}>{t('project.next')}: {next.data.title} →</a>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { margin-top: 8px; border-radius: 32px; padding: 56px; display: flex; gap: 48px; align-items: center; }
+  .hero .text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .hero .media { flex: 1 1 0; min-width: 0; }
+  .hero .media :global(.shot) { width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: 0 16px 40px rgb(0 0 0 / 0.22); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  figure a { display: block; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); }
+  figure :global(img) { width: 100%; height: auto; transition: transform 0.3s ease; }
+  figure a:hover :global(img) { transform: scale(1.02); }
+  figcaption { font-size: 15px; color: var(--muted); }
+  .hero .placeholder { min-height: 300px; }
+  .back { font-size: 14px; font-weight: 500; opacity: 0.85; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; }
+  .back:hover { opacity: 1; }
+  h1 { font-size: clamp(48px, 7vw, 72px); line-height: 1; letter-spacing: -0.03em; }
+  .lead { font-size: clamp(17px, 2vw, 20px); line-height: 1.5; max-width: 520px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .block { padding-top: 80px; }
+  .intro { max-width: 760px; font-size: 20px; line-height: 1.6; color: var(--muted); }
+  .intro :global(p + p) { margin-top: 1em; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .features li { background: var(--soft); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+  .features h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .features p { color: var(--muted); }
+  .install { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+  .install > div:first-child { flex: 1 1 300px; }
+  .install .section-title { margin-bottom: 12px; }
+  .muted { color: var(--muted); font-size: 17px; }
+  .cmds { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .cmds pre { margin: 0; background: var(--ink); color: #f1f1f4; border-radius: 16px; padding: 18px 22px; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
+  .facts { border-top: 1px solid var(--line); padding-top: 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; }
+  dl { margin: 0; display: flex; flex-wrap: wrap; gap: 20px 48px; }
+  dt { font-size: 13px; color: var(--subtle); }
+  dd { margin: 0; font-weight: 600; }
+  .next { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+  .next:hover { text-decoration: underline; }
+  @media (max-width: 860px) {
+    .hero { flex-direction: column; align-items: stretch; padding: 40px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 28px 22px; border-radius: 24px; gap: 28px; }
+    .hero .placeholder { min-height: 180px; }
+    .block { padding-top: 56px; }
+    .intro { font-size: 18px; }
+    .features li { padding: 24px; }
+  }
+</style>

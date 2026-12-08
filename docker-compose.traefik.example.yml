@@ -1,0 +1,22 @@
+# Nur nötig, wenn Traefik (per Docker) auf dem Server läuft.
+# Als docker-compose.traefik.yml neben docker-compose.yml kopieren; deploy.sh nimmt sie dann automatisch mit.
+# Werte in deploy/server.env: TRAEFIK_NETWORK, TRAEFIK_ENTRYPOINT, TRAEFIK_CERTRESOLVER
+services:
+  web:
+    ports: !reset []
+    networks: [proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-proxy}
+      - traefik.http.routers.fantastic-bits.rule=Host(`www.fantastic-bits.de`) || Host(`fantastic-bits.de`)
+      - traefik.http.routers.fantastic-bits.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.fantastic-bits.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.routers.fantastic-bits.middlewares=fantastic-bits-www
+      - traefik.http.middlewares.fantastic-bits-www.redirectregex.regex=^https?://fantastic-bits\.de/(.*)
+      - traefik.http.middlewares.fantastic-bits-www.redirectregex.replacement=https://www.fantastic-bits.de/$${1}
+      - traefik.http.middlewares.fantastic-bits-www.redirectregex.permanent=true
+      - traefik.http.services.fantastic-bits.loadbalancer.server.port=8080
+networks:
+  proxy:
+    external: true
+    name: ${TRAEFIK_NETWORK:-proxy}

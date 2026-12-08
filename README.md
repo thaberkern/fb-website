@@ -1,0 +1,79 @@
+# fantastic-bits.de
+
+Statische Website (Astro) für die Projekte BRAVO, StockHarbor und TaskMage – auf Deutsch und Englisch.
+
+## Lokal starten
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # fertige Seite in dist/
+```
+
+`dist/` ist reines HTML/CSS und kann auf jedem Webserver oder Static-Hoster liegen.
+
+## Inhalte pflegen
+
+| Was | Wo |
+|---|---|
+| Projekte | `src/content/projects/de/<slug>.md` und `…/en/<slug>.md` (gleicher Dateiname = gleiches Projekt) |
+| Publikationen | `src/content/publications/de/<slug>.md` und `…/en/<slug>.md` |
+| Texte der Oberfläche, „Über mich“ | `src/i18n/ui.ts` |
+| Impressum, Datenschutz | `src/pages/de/impressum.astro`, `…/datenschutz.astro` (und EN) |
+| Screenshots, Cover | `public/images/…`, im Projekt als `image: /images/bravo.png` |
+
+Die Felder eines Projekts oder einer Publikation stehen mit Erklärung in `src/content.config.ts`.
+
+### Beispiel: Publikation
+
+```markdown
+---
+kind: paper          # oder: book
+title: Titel des Papers
+year: 2025
+venue: Name der Konferenz
+authors: T. Haberkern, …
+summary: Ein, zwei Sätze.
+links:
+  - { label: PDF, url: /papers/titel.pdf }
+  - { label: DOI, url: https://doi.org/… }
+---
+```
+
+Sobald die erste Datei existiert, zeigt die Seite „Publikationen“ sie an, und der Hinweis „Kommt bald“ verschwindet.
+
+## Aufbau
+
+- `/` leitet nach Browsersprache auf `/de/` oder `/en/` weiter.
+- `src/views/` enthält die Seiten, `src/pages/de` und `src/pages/en` binden sie mit der Sprache ein.
+- Schriften (Bricolage Grotesque, Inter) werden selbst ausgeliefert – keine Anfragen an Google, keine Cookies.
+
+## Auf den eigenen Server bringen
+
+Die Seite läuft als kleiner Docker-Container (nginx, ohne root, schreibgeschützt) auf `127.0.0.1:8080`.
+HTTPS übernimmt der Reverse Proxy davor.
+
+**Einmalig:**
+
+1. `cp deploy/server.env.example deploy/server.env` und `DEPLOY_HOST` (SSH-Ziel) eintragen.
+2. Reverse Proxy auf dem Server einrichten – je nachdem, was dort schon läuft:
+   - **Caddy:**
+     ```
+     www.fantastic-bits.de { reverse_proxy 127.0.0.1:8080 }
+     fantastic-bits.de { redir https://www.fantastic-bits.de{uri} permanent }
+     ```
+   - **Traefik (Docker):** `docker-compose.traefik.example.yml` auf dem Server als
+     `/opt/fantastic-bits/docker-compose.traefik.yml` ablegen und die `TRAEFIK_*`-Werte in
+     `deploy/server.env` setzen. Der Container hängt sich dann ins Traefik-Netz, Port 8080 wird nicht geöffnet.
+3. DNS: `fantastic-bits.de` und `www.fantastic-bits.de` zeigen auf den Server.
+
+**Veröffentlichen:**
+
+```bash
+bash deploy/deploy.sh
+```
+
+Das Skript baut zur Probe lokal, lädt die Quellen per `rsync` hoch, baut das Image auf dem Server, während
+die alte Version weiterläuft, schaltet um und prüft den Container. Antwortet er nicht, geht es automatisch
+auf die vorherige Version zurück. Von Hand zurück: `bash deploy/deploy.sh --rollback`.
+Die letzten drei Images bleiben auf dem Server.

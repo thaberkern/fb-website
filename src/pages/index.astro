@@ -1,0 +1,23 @@
+---
+// Startseite ohne Sprache: leitet nach Browsersprache weiter (Deutsch → /de/, sonst /en/).
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fantastic Bits</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="de" href="https://www.fantastic-bits.de/de/" />
+    <link rel="alternate" hreflang="en" href="https://www.fantastic-bits.de/en/" />
+    <script is:inline>
+      var langs = navigator.languages || [navigator.language || ''];
+      var de = langs.some(function (l) { return /^de\b/i.test(l); });
+      location.replace(de ? '/de/' : '/en/');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/de/" /></noscript>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 40px">
+    <p><a href="/de/">Deutsch</a> · <a href="/en/">English</a></p>
+  </body>
+</html>

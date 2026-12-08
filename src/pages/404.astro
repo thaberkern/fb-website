@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base lang="de" title="404" altPath="/en/" noindex>
+  <section class="wrap nf">
+    <h1>404</h1>
+    <p>Diese Seite gibt es nicht (mehr). · This page doesn't exist.</p>
+    <p class="links"><a class="btn btn-dark" href="/de/">Zur Startseite</a> <a class="btn btn-light" href="/en/">Back to home</a></p>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: 96px; text-align: center; }
+  h1 { font-size: 120px; }
+  p { margin-top: 16px; color: var(--muted); font-size: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn-light { border: 1px solid var(--line); }
+</style>
