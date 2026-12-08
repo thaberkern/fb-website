@@ -5,3 +5,4 @@ dist/
 deploy/server.env
 tools/screenshots/bravo-demo-login.json
 .taskmage.toml
+TASKS.md
