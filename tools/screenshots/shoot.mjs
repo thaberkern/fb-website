@@ -31,13 +31,13 @@ const send = (method, params = {}) => new Promise((res, rej) => {
   ws.send(JSON.stringify({ id: i, method, params }));
 });
 
-if (process.env.BRAVO_LOGIN) {
-  const login = JSON.parse(readFileSync(process.env.BRAVO_LOGIN, 'utf8'));
-  const res = await fetch('http://localhost:4000/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(login) });
+if (process.env.SPLIDZ_LOGIN) {
+  const login = JSON.parse(readFileSync(process.env.SPLIDZ_LOGIN, 'utf8'));
+  const res = await fetch((process.env.SPLIDZ_API ?? 'http://localhost:4000') + '/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(login) });
   await send('Network.enable');
   for (const c of res.headers.getSetCookie()) {
     const [nv] = c.split(';'); const i = nv.indexOf('=');
-    await send('Network.setCookie', { name: nv.slice(0, i), value: nv.slice(i + 1), url: 'http://localhost:3200', httpOnly: true });
+    await send('Network.setCookie', { name: nv.slice(0, i), value: nv.slice(i + 1), url: process.env.SPLIDZ_WEB ?? 'http://localhost:3200', httpOnly: true });
   }
   console.log('login', res.status);
 }

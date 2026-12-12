@@ -1,14 +1,14 @@
-// Erzeugt ein Demo-Konto und ~8 Wochen erfundene Trainingseinheiten (TCX) für BRAVO auf localhost.
-// Zugangsdaten werden nur in bravo-demo-login.json im Scratchpad abgelegt.
+// Erzeugt ein Demo-Konto und ~8 Wochen erfundene Trainingseinheiten (TCX) für Splidz auf localhost.
+// Zugangsdaten werden nur in splidz-demo-login.json (nicht versioniert) abgelegt.
 import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 
-const API = 'http://localhost:4000';
+const API = process.env.SPLIDZ_API ?? 'http://localhost:4000';
 const dir = new URL('.', import.meta.url).pathname;
-const loginFile = dir + 'bravo-demo-login.json';
+const loginFile = dir + 'splidz-demo-login.json';
 const login = existsSync(loginFile)
   ? JSON.parse(readFileSync(loginFile, 'utf8'))
-  : { email: 'demo@bravo.test', password: randomBytes(12).toString('base64url') + 'A1!' };
+  : { email: 'demo@splidz.test', password: randomBytes(12).toString('base64url') + 'A1!' };
 writeFileSync(loginFile, JSON.stringify(login));
 
 let cookie = '';

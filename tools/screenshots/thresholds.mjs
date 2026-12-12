@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-const login = JSON.parse(readFileSync(new URL('bravo-demo-login.json', import.meta.url), 'utf8'));
-const API = 'http://localhost:4000';
+const login = JSON.parse(readFileSync(new URL('splidz-demo-login.json', import.meta.url), 'utf8'));
+const API = process.env.SPLIDZ_API ?? 'http://localhost:4000';
 const r = await fetch(API + '/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(login) });
 const cookie = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
 const from = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);

@@ -17,7 +17,7 @@ export const projectUrl = (lang: Lang, slug: string) => `${routes.project[lang]}
 export const ui = {
   de: {
     'site.description':
-      'Fantastic Bits – Softwareprojekte von Timo Haberkern: BRAVO, StockHarbor und TaskMage. Bald auch Bücher und Papers.',
+      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor und TaskMage. Bald auch Bücher und Papers.',
     'nav.projects': 'Projekte',
     'nav.publications': 'Publikationen',
     'nav.menu': 'Menü',
@@ -52,7 +52,7 @@ export const ui = {
   },
   en: {
     'site.description':
-      'Fantastic Bits – software projects by Timo Haberkern: BRAVO, StockHarbor and TaskMage. Books and papers coming soon.',
+      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor and TaskMage. Books and papers coming soon.',
     'nav.projects': 'Projects',
     'nav.publications': 'Publications',
     'nav.menu': 'Menu',

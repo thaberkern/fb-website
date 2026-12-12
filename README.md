@@ -1,6 +1,6 @@
 # fantastic-bits.de
 
-Statische Website (Astro) für die Projekte BRAVO, StockHarbor und TaskMage – auf Deutsch und Englisch.
+Statische Website (Astro) für die Projekte Splidz, StockHarbor und TaskMage – auf Deutsch und Englisch.
 
 ## Lokal starten
 
@@ -20,7 +20,7 @@ npm run build    # fertige Seite in dist/
 | Publikationen | `src/content/publications/de/<slug>.md` und `…/en/<slug>.md` |
 | Texte der Oberfläche, „Über mich“ | `src/i18n/ui.ts` |
 | Impressum, Datenschutz | `src/pages/de/impressum.astro`, `…/datenschutz.astro` (und EN) |
-| Screenshots, Cover | `public/images/…`, im Projekt als `image: /images/bravo.png` |
+| Screenshots, Cover | `public/images/…`, im Projekt als `image: /images/splidz.png` |
 
 Die Felder eines Projekts oder einer Publikation stehen mit Erklärung in `src/content.config.ts`.
 

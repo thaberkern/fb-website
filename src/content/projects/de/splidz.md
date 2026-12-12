@@ -1,5 +1,5 @@
 ---
-title: BRAVO
+title: Splidz
 order: 1
 color: "#C6F01E"
 ink: dark
@@ -9,28 +9,28 @@ lead: Eine Plattform für Ausdauersportler, die Planung, Analyse und Austausch a
 stack: [TypeScript, Next.js, Expo, Fastify, PostgreSQL]
 availability: Closed Beta · bald verfügbar
 status: Closed Beta · Bald verfügbar
-image: ../../../assets/projects/br-analysis.jpg
-imageAlt: BRAVO-Analyse mit Fitness, Ermüdung und Form der letzten sechs Wochen
+image: ../../../assets/projects/sp-analysis.jpg
+imageAlt: Splidz-Analyse mit Fitness, Ermüdung und Form der letzten sechs Wochen
 gallery:
-  - src: ../../../assets/projects/br-activity.jpg
+  - src: ../../../assets/projects/sp-activity.jpg
     alt: Detailansicht eines Laufs mit Kennzahlen, Bestzeiten und Karte
     caption: Jede Einheit mit Kennzahlen, Bestzeiten und Strecke
-  - src: ../../../assets/projects/br-calendar.jpg
+  - src: ../../../assets/projects/sp-calendar.jpg
     alt: Trainingskalender mit Einheiten und Wochensummen
     caption: Kalender mit Wochensummen für Belastung und Dauer
 features:
   - title: Aktivitäten
-    text: Import von FIT-, GPX- und TCX-Dateien, Anbindung von Uhren und Radcomputern oder manuelle Eingabe.
+    text: Import von FIT-, GPX- und TCX-Dateien, Abgleich mit Intervals.icu, Anbindung von Uhren und Radcomputern oder manuelle Eingabe.
   - title: Tiefe Analyse
     text: Trainingszonen, Belastungswerte, Form und Ermüdung im Verlauf, Leistungs- und Pace-Kurven.
   - title: Trainingspläne
-    text: Pläne für Laufen, Rad, Schwimmen und Triathlon, ausgerichtet auf einen Wettkampf und anpassbar im Alltag.
+    text: Pläne für Laufen, Rad, Schwimmen und Triathlon, ausgerichtet auf einen Wettkampf, mit eigenen Workout-Vorlagen und anpassbar im Alltag.
   - title: Bestzeiten und Abzeichen
     text: Bestzeiten werden automatisch erkannt, Abzeichen und ein Trophäenschrank halten die Motivation hoch.
   - title: Gemeinsam trainieren
     text: Follower, Feed, Kudos und Kommentare – mit fein einstellbarer Sichtbarkeit je Aktivität.
-  - title: Zweisprachig
-    text: Deutsch und Englisch, helles und dunkles Design, im Browser und als App.
+  - title: Ausrüstung und Erinnerungen
+    text: Schuhe und Räder mit Verschleißwarnung, Morgen-Erinnerung an die heutige Einheit und Benachrichtigungen per Push.
 ---
 
-BRAVO bringt Planung und Auswertung des Trainings an einem Ort zusammen – ohne die eigenen Daten an einen großen Anbieter abzugeben. Die Plattform läuft auf einem eigenen Server und kann mit eingeladenen Sportlerinnen und Sportlern geteilt werden.
+Splidz bringt Planung und Auswertung des Trainings an einem Ort zusammen – ohne die eigenen Daten an einen großen Anbieter abzugeben. Die Plattform läuft auf einem eigenen Server und kann mit eingeladenen Sportlerinnen und Sportlern geteilt werden. Auf Deutsch und Englisch, hell oder dunkel, im Browser und als App.

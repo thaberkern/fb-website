@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 export type Project = CollectionEntry<'projects'> & { slug: string };
 export type Publication = CollectionEntry<'publications'> & { slug: string };
 
-/** "de/bravo" → "bravo" */
+/** "de/splidz" → "splidz" */
 const slugOf = (id: string) => id.split('/').slice(1).join('/');
 
 export async function getProjects(lang: Lang): Promise<Project[]> {

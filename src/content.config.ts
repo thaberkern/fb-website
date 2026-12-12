@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
- * Projekte: eine Markdown-Datei je Sprache, z.B. src/content/projects/de/bravo.md.
+ * Projekte: eine Markdown-Datei je Sprache, z.B. src/content/projects/de/splidz.md.
  * Der Dateiname (ohne Sprache) ist der URL-Slug und verbindet DE und EN.
  */
 const projects = defineCollection({
@@ -31,7 +31,7 @@ const projects = defineCollection({
       .array(z.object({ label: z.string(), code: z.string() }))
       .optional(),
     features: z.array(z.object({ title: z.string(), text: z.string() })),
-    /** Hauptbild, relativ zur Markdown-Datei, z.B. ../../../assets/projects/bravo.jpg */
+    /** Hauptbild, relativ zur Markdown-Datei, z.B. ../../../assets/projects/splidz.jpg */
     image: image().optional(),
     imageAlt: z.string().optional(),
     /** Weitere Screenshots für die Projektseite */

@@ -3,6 +3,6 @@ dist/
 .astro/
 .DS_Store
 deploy/server.env
-tools/screenshots/bravo-demo-login.json
+tools/screenshots/splidz-demo-login.json
 .taskmage.toml
 TASKS.md
