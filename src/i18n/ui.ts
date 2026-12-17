@@ -17,7 +17,7 @@ export const projectUrl = (lang: Lang, slug: string) => `${routes.project[lang]}
 export const ui = {
   de: {
     'site.description':
-      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor und TaskMage. Bald auch Bücher und Papers.',
+      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor, TaskMage und SyncOpenCloud. Bald auch Bücher und Papers.',
     'nav.projects': 'Projekte',
     'nav.publications': 'Publikationen',
     'nav.menu': 'Menü',
@@ -32,6 +32,7 @@ export const ui = {
     'project.features': 'Was {title} kann',
     'project.install': 'Installieren',
     'project.installLead': 'Für macOS und Linux.',
+    'project.download': 'Herunterladen',
     'project.github': 'Auf GitHub ansehen',
     'project.stack': 'Technik',
     'project.availability': 'Status',
@@ -52,7 +53,7 @@ export const ui = {
   },
   en: {
     'site.description':
-      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor and TaskMage. Books and papers coming soon.',
+      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor, TaskMage and SyncOpenCloud. Books and papers coming soon.',
     'nav.projects': 'Projects',
     'nav.publications': 'Publications',
     'nav.menu': 'Menu',
@@ -67,6 +68,7 @@ export const ui = {
     'project.features': 'What {title} does',
     'project.install': 'Install',
     'project.installLead': 'For macOS and Linux.',
+    'project.download': 'Download',
     'project.github': 'View on GitHub',
     'project.stack': 'Tech',
     'project.availability': 'Status',

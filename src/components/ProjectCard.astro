@@ -14,7 +14,7 @@ const t = useTranslations(lang);
       <span class="pill">{d.category}</span>
       {d.status && <span class="pill status"><span class="dot" aria-hidden="true"></span>{d.status}</span>}
     </div>
-    <h3>{d.title}</h3>
+    <h3 style={`--len:${d.title.length}`}>{d.title}</h3>
     <p>{d.summary}</p>
     <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href={projectUrl(lang, project.slug)}>
       {t('project.more')} {d.title}
@@ -38,8 +38,9 @@ const t = useTranslations(lang);
 </article>
 <style>
   .card { border-radius: var(--radius-lg); padding: 40px; display: flex; flex-direction: column; gap: 28px; }
-  .text { display: flex; flex-direction: column; gap: 14px; }
-  h3 { font-size: 44px; line-height: 1; }
+  .text { container-type: inline-size; display: flex; flex-direction: column; gap: 14px; }
+  /* Lange Projektnamen schrumpfen, bis sie in eine Zeile passen (ca. 0.6em je Zeichen) */
+  h3 { --size: 44px; font-size: min(var(--size), calc(100cqi / (var(--len) * 0.6))); line-height: 1; }
   p { font-size: 17px; max-width: 520px; }
   .btn { margin-top: 6px; }
   .media { display: flex; flex-direction: column; }
@@ -49,16 +50,16 @@ const t = useTranslations(lang);
 
   .featured { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 40px; padding: 48px; }
   .featured .text, .featured .media { flex: 1 1 0; min-width: 0; }
-  .featured h3 { font-size: 56px; }
+  .featured h3 { --size: 56px; }
   .featured .placeholder { min-height: 280px; }
 
   @media (max-width: 860px) {
     .featured { flex-direction: column; align-items: stretch; padding: 40px; }
-    .featured h3 { font-size: 44px; }
+    .featured h3 { --size: 44px; }
   }
   @media (max-width: 640px) {
     .card, .featured { padding: 28px 22px; border-radius: 24px; }
-    h3, .featured h3 { font-size: 38px; }
+    h3, .featured h3 { --size: 38px; }
     p { font-size: 16px; }
     .placeholder, .featured .placeholder { min-height: 170px; }
   }

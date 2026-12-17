@@ -27,6 +27,8 @@ const projects = defineCollection({
     /** Optionales Status-Abzeichen auf Karte und Projektseite, z.B. "Closed Beta · Bald verfügbar" */
     status: z.string().optional(),
     repo: z.string().url().optional(),
+    /** Download-Button, am besten …/releases/latest, damit er immer auf die neueste Version zeigt */
+    download: z.string().url().optional(),
     install: z
       .array(z.object({ label: z.string(), code: z.string() }))
       .optional(),

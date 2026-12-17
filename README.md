@@ -1,6 +1,6 @@
 # fantastic-bits.de
 
-Statische Website (Astro) für die Projekte Splidz, StockHarbor und TaskMage – auf Deutsch und Englisch.
+Statische Website (Astro) für die Projekte Splidz, StockHarbor, TaskMage und SyncOpenCloud – auf Deutsch und Englisch.
 
 ## Lokal starten
 

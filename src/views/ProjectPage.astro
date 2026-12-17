@@ -23,10 +23,11 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
       <span class="pill">{d.category}</span>
       {d.status && <span class="pill status"><span class="dot" aria-hidden="true"></span>{d.status}</span>}
     </div>
-        <h1>{d.title}</h1>
+        <h1 style={`--len:${d.title.length}`}>{d.title}</h1>
         <p class="lead">{d.lead}</p>
-        {(d.install || d.repo) && (
+        {(d.download || d.install || d.repo) && (
           <div class="actions">
+            {d.download && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href={d.download}>{t('project.download')}</a>}
             {d.install && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href="#install">{t('project.install')}</a>}
             {d.repo && <a class="btn btn-outline" href={d.repo}>{t('project.github')}</a>}
           </div>
@@ -103,7 +104,7 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
 </Base>
 <style>
   .hero { margin-top: 8px; border-radius: 32px; padding: 56px; display: flex; gap: 48px; align-items: center; }
-  .hero .text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .hero .text { container-type: inline-size; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
   .hero .media { flex: 1 1 0; min-width: 0; }
   .hero .media :global(.shot) { width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: 0 16px 40px rgb(0 0 0 / 0.22); }
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
@@ -115,7 +116,8 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
   .hero .placeholder { min-height: 300px; }
   .back { font-size: 14px; font-weight: 500; opacity: 0.85; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; }
   .back:hover { opacity: 1; }
-  h1 { font-size: clamp(48px, 7vw, 72px); line-height: 1; letter-spacing: -0.03em; }
+  /* Lange Projektnamen schrumpfen, bis sie in eine Zeile passen (ca. 0.6em je Zeichen) */
+  h1 { font-size: min(clamp(48px, 7vw, 72px), calc(100cqi / (var(--len) * 0.6))); line-height: 1; letter-spacing: -0.03em; }
   .lead { font-size: clamp(17px, 2vw, 20px); line-height: 1.5; max-width: 520px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .block { padding-top: 80px; }
