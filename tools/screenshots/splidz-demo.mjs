@@ -76,22 +76,30 @@ const workouts = {
 };
 const plan = ['easy', 'intervals', null, 'ride', 'easy', null, 'long']; // Mo–So
 
+// Anzahl Tage rückwärts (Standard 8 Wochen; ein ganzes Jahr füllt Jahresziele und Jahresrückblick)
+const DAYS = Number(process.env.DEMO_DAYS ?? 56);
 const today = new Date();
-const start = new Date(today); start.setDate(start.getDate() - 56);
+const start = new Date(today); start.setDate(start.getDate() - DAYS);
 let n = 0;
-for (let d = 0; d < 56; d++) {
+for (let d = 0; d < DAYS; d++) {
   const day = new Date(start); day.setDate(start.getDate() + d);
   const kind = plan[(day.getDay() + 6) % 7];
   if (!kind || rnd() < 0.12) continue;
   const w = workouts[kind]();
   day.setHours(kind === 'long' || kind === 'ride' ? 9 : 18, Math.floor(rnd() * 50), 0, 0);
   // Leichte Formsteigerung über die Wochen
-  const gain = 1 + (d / 56) * 0.05;
-  w.segs.forEach((s) => { s.speed *= gain; s.hr = Math.round(s.hr - (d / 56) * 3); });
+  const gain = 1 + (d / DAYS) * 0.05;
+  w.segs.forEach((s) => { s.speed *= gain; s.hr = Math.round(s.hr - (d / DAYS) * 3); });
   const xml = tcx({ sport: w.sport, start: day, segments: w.segs, variant: n % 3 });
   const fd = new FormData();
   fd.append('file', new Blob([xml], { type: 'application/xml' }), `demo-${d}.tcx`);
-  const up = await call('POST', '/activities/upload', fd, true);
+  let up = await call('POST', '/activities/upload', fd, true);
+  // Rate-Limit der API: warten und erneut versuchen
+  while (up.status === 429) {
+    const wait = Number(/retry in (\d+)/.exec(up.body)?.[1] ?? 30);
+    await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
+    up = await call('POST', '/activities/upload', fd, true);
+  }
   n++;
   if (up.status >= 400) console.log('upload', d, up.status, up.body.slice(0, 200));
 }
