@@ -21,6 +21,9 @@ gallery:
   - src: ../../../assets/projects/sh-taxes.jpg
     alt: Tax page with gains, losses, allowance and exemption orders
     caption: Tax page with allowance and loss carryforward
+  - src: ../../../assets/projects/sh-recap.jpg
+    alt: Year in review card showing the return compared with the MSCI World
+    caption: The year on the market as a story, shareable with or without amounts
 features:
   - title: Built from transactions
     text: Import statements as PDF (e.g. Trade Republic) or CSV exports (e.g. Parqet). Holdings, cost basis and gains are derived from them using FIFO – per portfolio.
@@ -38,4 +41,4 @@ features:
 
 StockHarbor is an alternative to cloud portfolio services: your data stays on your own server. Several portfolios and currencies (EUR, USD, GBP) can be analyzed together or one by one, with allocation down to the holdings inside ETFs.
 
-Prices, dividends and exchange rates load in the background. The calculations are covered by unit tests and can be checked at any time.
+Prices, dividends and exchange rates load in the background. The calculations are covered by unit tests and can be checked at any time. At the end of the year, a review sums up your year on the market as a story – with your return against the MSCI World, your best month and your favorite holdings.

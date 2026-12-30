@@ -26,3 +26,13 @@ Splidz läuft dafür als eigene Instanz neben dem normalen Dev-Server (der Dev-S
 - Dann `SPLIDZ_API=http://localhost:4100 SPLIDZ_WEB=http://localhost:3300` für die Skripte setzen.
 
 Die Bilder danach mit `sips -s format jpeg -s formatOptions 85 -Z 2400` nach `src/assets/projects/` übernehmen.
+
+## Mokka Barista
+
+Eigener Stack mit eigenen Volumes und Ports (3191/8190), aus den lokal gebauten Images `mokkabarista-*`. Die normale Instanz bleibt unberührt.
+
+1. `docker compose -f mokka-compose.yaml up -d`
+2. Demo-Fotos: `mokka-photo.html?<n>#<n>` für n = 0–25 in verschiedenen Größen mit `shoot.mjs` aufnehmen und mit `sips` in JPEG umwandeln.
+3. `node mokka-demo.mjs <Foto-Ordner>` legt Dateien, Spaces, Aufgaben und Notizen an.
+4. Anmeldung: Benutzer und Passwort stehen in `mokka-compose.yaml` (nur für die Demo). Seiten: `/browse`, `/browse/Photos`, `/tasks`, `/notes`, `/search?q=coffee`.
+5. `docker compose -f mokka-compose.yaml down -v`

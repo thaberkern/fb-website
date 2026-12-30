@@ -4,11 +4,11 @@ order: 5
 color: "#5A3A26"
 ink: light
 category: Self-hosted · Open Source
-summary: Dateiserver für den eigenen Server, geschrieben in Rust. Spaces, Freigaben, Volltextsuche und WebDAV – per Docker Compose installiert.
-lead: Ein modularer Dateiserver für den eigenen Server – inspiriert von OpenCloud, kompatibel mit WebDAV-Clients und mit Docker Compose in wenigen Minuten aufgesetzt.
+summary: Dateien, Fotos, Aufgaben und Notizen auf dem eigenen Server, geschrieben in Rust. Mit Volltextsuche, WebDAV und Anschluss für KI-Agenten.
+lead: Eine Cloud für den eigenen Server – Dateien, Fotos, Aufgaben und Notizen an einem Ort. Inspiriert von OpenCloud, kompatibel mit WebDAV-Clients und per Docker Compose installiert.
 stack: [Rust, SQLite, tantivy, Docker Compose]
 availability: Open Source · Apache-2.0
-status: In Entwicklung
+status: In Entwicklung · 0.33
 repo: https://github.com/thaberkern/Mokka-Barista
 install:
   - label: Linux & macOS · Docker Compose
@@ -16,38 +16,38 @@ install:
       git clone https://github.com/thaberkern/mokka-barista.git
       cd mokka-barista
       ./scripts/install.sh
-image: ../../../assets/projects/mb-files-light.jpg
-imageAlt: Dateibrowser von Mokka Barista mit persönlichen Ordnern und Spaces in der Seitenleiste
+image: ../../../assets/projects/mb-photos.jpg
+imageAlt: Photo Stream von Mokka Barista mit nach Tagen gruppierten Fotos und Zeitleiste im dunklen Modus
 gallery:
-  - src: ../../../assets/projects/mb-photos-grid-dark.jpg
-    alt: Fotoordner in der Kachelansicht im dunklen Modus
-    caption: Kachelansicht mit Vorschaubildern, hell oder dunkel
-  - src: ../../../assets/projects/mb-markdown-editor.jpg
-    alt: Markdown-Editor mit Syntaxhervorhebung im Browser
-    caption: Text und Markdown direkt im Browser bearbeiten
-  - src: ../../../assets/projects/mb-settings.jpg
-    alt: Einstellungen mit Erscheinungsbild, Sprache und Adressen für Clients
-    caption: Einstellungen mit den Adressen für WebDAV und Sync
-  - src: ../../../assets/projects/mb-login-dark.jpg
-    alt: Anmeldeseite im dunklen Modus
-    caption: Anmeldung im dunklen Modus
+  - src: ../../../assets/projects/mb-files.jpg
+    alt: Dateibrowser mit Ordnern, Spaces und Papierkorb in der Seitenleiste
+    caption: Dateien und gemeinsame Spaces
+  - src: ../../../assets/projects/mb-tasks.jpg
+    alt: Aufgabenliste mit Prioritäten, Fälligkeiten und geöffnetem Detailbereich
+    caption: Aufgaben mit Listen, Fälligkeiten und Tags
+  - src: ../../../assets/projects/mb-notes.jpg
+    alt: Notiz in geteilter Ansicht mit Markdown links und Vorschau rechts
+    caption: Notizen in Markdown mit Live-Vorschau
+  - src: ../../../assets/projects/mb-search.jpg
+    alt: Suchergebnisse mit markierten Treffern im Text
+    caption: Volltextsuche mit markierten Fundstellen
 features:
-  - title: Eigene Dateien, eigener Server
-    text: Persönliche Dateien, gemeinsame Spaces mit eigenen Farben, Favoriten und Freigaben an einzelne Personen oder Gruppen.
-  - title: Passt zu vorhandenen Clients
-    text: WebDAV, fortsetzbare Uploads per TUS sowie OpenCloud-kompatible Schnittstellen – gängige WebDAV- und OpenCloud-Clients können sich verbinden.
-  - title: Moderne Weboberfläche
-    text: Listen- und Kachelansicht, Hochladen per Drag-and-drop, Mehrfachauswahl, Detailleiste und Vorschau. Hell oder dunkel, auf Deutsch und Englisch.
-  - title: Eingebaute Editoren
-    text: Text und Markdown im Browser bearbeiten, wahlweise mit Syntax oder WYSIWYG. Office-Dokumente öffnen sich in Collabora Online.
-  - title: Suche und Vorschaubilder
-    text: Volltextsuche über Dateinamen und Inhalte, Vorschaubilder für Bilder und PDFs werden erzeugt und zwischengespeichert.
-  - title: Mehrere Benutzer und Sync
-    text: Passwörter mit Argon2id, Verwaltung von Benutzern und Gruppen, Rollen. Ein kleiner Sync-Client gleicht einen lokalen Ordner in beide Richtungen ab.
+  - title: Dateien und Spaces
+    text: Persönliche Dateien, gemeinsame Spaces und Freigaben an Personen oder Gruppen. Ganze Ordner hochladen, Gelöschtes aus dem Papierkorb zurückholen.
+  - title: Photo Stream
+    text: Fotos und Videos nach Aufnahmetag gruppiert, mit Zeitleiste zum schnellen Springen. Kameradaten und Aufnahmeort stehen direkt am Bild.
+  - title: Aufgaben und Notizen
+    text: Listen mit Fälligkeit, Priorität, Tags und verknüpften Dateien. Notizen in Markdown mit Checklisten und Bildern – beides lässt sich teilen.
+  - title: Suche, die mitliest
+    text: Findet Text in Office-Dateien und PDFs, dazu per Texterkennung in Scans und Fotos. Auf Wunsch erkennt eine lokale KI auch Bildinhalte.
+  - title: Offen für Clients und KI
+    text: WebDAV, fortsetzbare Uploads und OpenCloud-kompatible Schnittstellen. Ein MCP-Server gibt KI-Agenten Zugriff – mit begrenzten Rechten und Protokoll.
+  - title: Office und Editoren
+    text: Office-Dokumente in Collabora Online, Text und Markdown direkt im Browser. Hell oder dunkel, auf Deutsch und Englisch.
 ---
 
-Mokka Barista ist ein Dateiserver für alle, die ihre Dateien selbst hosten wollen. Er besteht aus kleinen Rust-Diensten – Dateien und WebDAV, Weboberfläche, Vorschaubilder und Suche –, die zusammen per Docker Compose laufen.
+Mokka Barista ist für alle, die ihre Daten selbst hosten wollen. Kleine Rust-Dienste für Dateien, Weboberfläche, Vorschaubilder und Suche laufen zusammen per Docker Compose. Ein Sync-Client gleicht auf Wunsch einen lokalen Ordner in beide Richtungen ab.
 
-Ein Installationsskript erzeugt die Konfiguration mit zufälligen Schlüsseln, baut die Dienste und startet sie. Skripte für Update, Backup und Wiederherstellung sind dabei. Für den Betrieb im Netz gehört der Server hinter einen Reverse Proxy mit TLS.
+Ein Installationsskript erzeugt die Konfiguration mit zufälligen Schlüsseln, baut die Dienste und startet sie. Skripte für Update, Backup und Wiederherstellung sind dabei. Für den Betrieb im Netz gehört der Server hinter einen Reverse Proxy mit TLS – wie das geht, erklärt die [Dokumentation](https://thaberkern.github.io/Mokka-Barista/) (auf Englisch).
 
 Das Projekt befindet sich noch in Entwicklung. Mokka Barista ist ein unabhängiges Projekt und steht in keiner Verbindung zur OpenCloud GmbH.

@@ -1,0 +1,26 @@
+name: mokka-demo
+services:
+  boiler:
+    image: mokkabarista-boiler
+    pull_policy: never
+    environment: {BIND_ADDR: "0.0.0.0:8080", DATA_DIR: /var/lib/mokkabarista/boiler, RISTRETTO_URL: "http://ristretto:8081", CUPPING_URL: "http://cupping:8082", CREMA_URL: "http://crema:3001", AUTH_TOKEN: demo-token, AUTH_USER: alex, AUTH_PASS: demo-only-pass}
+    volumes: ["boiler:/var/lib/mokkabarista/boiler"]
+    ports: ["127.0.0.1:8190:8080"]
+  crema:
+    image: mokkabarista-crema
+    pull_policy: never
+    environment: {BIND_ADDR: "0.0.0.0:3001", BOILER_URL: "http://boiler:8080", RISTRETTO_URL: "http://ristretto:8081", CUPPING_URL: "http://cupping:8082", BOILER_AUTH_TOKEN: demo-token, PUBLIC_BOILER_URL: "https://cloud.example.com"}
+    ports: ["127.0.0.1:3191:3001"]
+  ristretto:
+    image: mokkabarista-ristretto
+    pull_policy: never
+    environment: {BIND_ADDR: "0.0.0.0:8081", CACHE_DIR: /var/cache/mokkabarista/ristretto, IMAGOR_URL: "http://imagor:8000", IMAGOR_SECRET: demo, BOILER_URL: "http://boiler:8080", BOILER_AUTH_TOKEN: demo-token, RISTRETTO_SELF_URL: "http://ristretto:8081"}
+  imagor:
+    image: shumc/imagor:latest
+    pull_policy: never
+    environment: {PORT: 8000, IMAGOR_SECRET: demo}
+  cupping:
+    image: mokkabarista-cupping
+    pull_policy: never
+    environment: {BIND_ADDR: "0.0.0.0:8082", INDEX_DIR: /var/lib/mokkabarista/cupping, BOILER_URL: "http://boiler:8080", BOILER_AUTH_TOKEN: demo-token, RISTRETTO_URL: "http://ristretto:8081"}
+volumes: {boiler: {}}

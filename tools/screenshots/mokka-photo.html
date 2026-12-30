@@ -1,0 +1,17 @@
+<!doctype html><!-- Zeichnet eine erfundene Landschaft als Demo-Foto: mokka-photo.html#<nummer> -->
+<style>html,body{margin:0;height:100%}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script>
+const n = Number(location.hash.slice(1) || 0); let s = n * 7919 + 13;
+const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const W = innerWidth, H = innerHeight, c = document.getElementById('c'); c.width = W; c.height = H; const g = c.getContext('2d');
+const P = [['#1d3557','#e76f51','#f4a261'],['#457b9d','#a8dadc','#f1faee'],['#2b2d42','#8d5a97','#f7a072'],['#5fa8d3','#cae9ff','#fff3d6'],['#0b132b','#3a506b','#5bc0be'],['#f28482','#f6bd60','#fdf0d5']][n % 6];
+const L = [['#264653','#1b3a44','#10252c'],['#588157','#3a5a40','#24402b'],['#4a3b5c','#33284a','#1e1730'],['#6a994e','#386641','#1f4427'],['#1c2541','#141b33','#0a0f20'],['#9c6644','#7f5539','#4b2e1e']][n % 6];
+let k = g.createLinearGradient(0, 0, 0, H * .75); P.forEach((p, i) => k.addColorStop(i / 2, p)); g.fillStyle = k; g.fillRect(0, 0, W, H);
+const sx = W * (.2 + r() * .6), sy = H * (.22 + r() * .25), sr = Math.min(W, H) * (.05 + r() * .05);
+k = g.createRadialGradient(sx, sy, 0, sx, sy, sr * 7); k.addColorStop(0, 'rgba(255,244,214,.75)'); k.addColorStop(1, 'rgba(255,244,214,0)'); g.fillStyle = k; g.fillRect(0, 0, W, H);
+g.fillStyle = '#fff6dc'; g.beginPath(); g.arc(sx, sy, sr, 0, 7); g.fill();
+L.forEach((col, i) => { const b = H * (.55 + i * .13), a = H * (.13 - i * .025), p = [r() * 9, r() * 9, r() * 9]; g.fillStyle = col; g.beginPath(); g.moveTo(0, H);
+  for (let x = 0; x <= W; x += 2) { const t = x / W * 6; g.lineTo(x, b - a * (Math.sin(t * .9 + p[0]) * .6 + Math.abs(Math.sin(t * 1.7 + p[1])) * .7 + Math.sin(t * 5 + p[2]) * .08)); } g.lineTo(W, H); g.fill(); });
+if (n % 3 === 1) { const y = H * .8; k = g.createLinearGradient(0, y, 0, H); k.addColorStop(0, P[1]); k.addColorStop(1, L[1]); g.fillStyle = k; g.fillRect(0, y, W, H); g.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 60; i++) g.fillRect(r() * W, y + r() * (H - y), 20 + r() * 90, 2); }
+if (n % 3 === 2) for (let i = 0; i < 26; i++) { const x = r() * W, h = H * (.08 + r() * .13), y = H * (.88 + r() * .12); g.fillStyle = L[2]; for (let j = 0; j < 3; j++) { g.beginPath(); g.moveTo(x, y - h + j * h * .22); g.lineTo(x - h * (.14 + j * .06), y - h * .55 + j * h * .25); g.lineTo(x + h * (.14 + j * .06), y - h * .55 + j * h * .25); g.fill(); } }
+</script>

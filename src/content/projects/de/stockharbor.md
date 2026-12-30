@@ -21,6 +21,9 @@ gallery:
   - src: ../../../assets/projects/sh-taxes.jpg
     alt: Steuerseite mit Gewinnen, Verlusten, Freibetrag und Freistellungsaufträgen
     caption: Steuerseite mit Freibetrag und Verlustvortrag
+  - src: ../../../assets/projects/sh-recap.jpg
+    alt: Karte aus dem Jahresrückblick mit der Rendite im Vergleich zum MSCI World
+    caption: Das Börsenjahr als Story, mit oder ohne Beträge teilbar
 features:
   - title: Alles aus Transaktionen
     text: Abrechnungen als PDF (z. B. Trade Republic) oder CSV-Export (z. B. Parqet) einlesen. Bestände, Einstand und Gewinne entstehen daraus nach FIFO – je Depot.
@@ -38,4 +41,4 @@ features:
 
 StockHarbor ist eine Alternative zu Portfolio-Diensten in der Cloud: Die Daten bleiben auf dem eigenen Server. Mehrere Depots und Währungen (EUR, USD, GBP) werden gemeinsam oder einzeln ausgewertet, die Aufteilung reicht bis in die Inhalte von ETFs.
 
-Kurse, Dividenden und Wechselkurse laden im Hintergrund. Die Berechnungen sind mit Unit-Tests abgesichert und lassen sich jederzeit nachrechnen.
+Kurse, Dividenden und Wechselkurse laden im Hintergrund. Die Berechnungen sind mit Unit-Tests abgesichert und lassen sich jederzeit nachrechnen. Zum Jahresende fasst ein Rückblick das Börsenjahr als Story zusammen – mit Rendite gegen den MSCI World, bestem Monat und Lieblingen im Depot.

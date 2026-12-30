@@ -4,11 +4,11 @@ order: 5
 color: "#5A3A26"
 ink: light
 category: Self-hosted · Open source
-summary: A file server for your own server, written in Rust. Spaces, sharing, full-text search and WebDAV – installed with Docker Compose.
-lead: A modular file server for your own server – inspired by OpenCloud, compatible with WebDAV clients and set up with Docker Compose in a few minutes.
+summary: Files, photos, tasks and notes on your own server, written in Rust. With full-text search, WebDAV and a connection for AI agents.
+lead: A cloud for your own server – files, photos, tasks and notes in one place. Inspired by OpenCloud, compatible with WebDAV clients and installed with Docker Compose.
 stack: [Rust, SQLite, tantivy, Docker Compose]
 availability: Open source · Apache-2.0
-status: In development
+status: In development · 0.33
 repo: https://github.com/thaberkern/Mokka-Barista
 install:
   - label: Linux & macOS · Docker Compose
@@ -16,38 +16,38 @@ install:
       git clone https://github.com/thaberkern/mokka-barista.git
       cd mokka-barista
       ./scripts/install.sh
-image: ../../../assets/projects/mb-files-light.jpg
-imageAlt: Mokka Barista file browser with personal folders and spaces in the sidebar
+image: ../../../assets/projects/mb-photos.jpg
+imageAlt: Mokka Barista photo stream with photos grouped by day and a timeline, dark mode
 gallery:
-  - src: ../../../assets/projects/mb-photos-grid-dark.jpg
-    alt: Photo folder in grid view, dark mode
-    caption: Grid view with thumbnails, light or dark
-  - src: ../../../assets/projects/mb-markdown-editor.jpg
-    alt: Markdown editor with syntax highlighting in the browser
-    caption: Edit text and Markdown right in the browser
-  - src: ../../../assets/projects/mb-settings.jpg
-    alt: Settings with theme, language and client addresses
-    caption: Settings with the addresses for WebDAV and sync
-  - src: ../../../assets/projects/mb-login-dark.jpg
-    alt: Sign-in page in dark mode
-    caption: Sign-in in dark mode
+  - src: ../../../assets/projects/mb-files.jpg
+    alt: File browser with folders, spaces and trash in the sidebar
+    caption: Files and shared spaces
+  - src: ../../../assets/projects/mb-tasks.jpg
+    alt: Task list with priorities, due dates and an open detail panel
+    caption: Tasks with lists, due dates and tags
+  - src: ../../../assets/projects/mb-notes.jpg
+    alt: Note in split view with Markdown on the left and preview on the right
+    caption: Markdown notes with live preview
+  - src: ../../../assets/projects/mb-search.jpg
+    alt: Search results with highlighted matches in the text
+    caption: Full-text search with highlighted matches
 features:
-  - title: Your files, your server
-    text: Personal files, shared spaces with custom colors, favorites, and sharing with individual users or groups.
-  - title: Works with existing clients
-    text: WebDAV, resumable TUS uploads and OpenCloud-compatible endpoints – standard WebDAV and OpenCloud clients can connect.
-  - title: Modern web interface
-    text: List and grid views, drag-and-drop upload, bulk actions, a details sidebar and previews. Light or dark, in English and German.
-  - title: Built-in editors
-    text: Edit text and Markdown in the browser, in syntax or WYSIWYG mode. Office documents open in Collabora Online.
-  - title: Search and thumbnails
-    text: Full-text search across file names and content; thumbnails for images and PDFs are rendered and cached.
-  - title: Multi-user and sync
-    text: Argon2id password hashing, user and group management, roles. A small sync client keeps a local folder in sync in both directions.
+  - title: Files and spaces
+    text: Personal files, shared spaces, and sharing with people or groups. Upload whole folders and restore deleted files from the trash.
+  - title: Photo stream
+    text: Photos and videos grouped by the day they were taken, with a timeline for jumping around. Camera data and location are shown with each picture.
+  - title: Tasks and notes
+    text: Lists with due dates, priorities, tags and linked files. Markdown notes with checklists and images – both can be shared.
+  - title: Search that reads along
+    text: Finds text in office files and PDFs, and in scans and photos via text recognition. An optional local AI also recognizes what is in a picture.
+  - title: Open to clients and AI
+    text: WebDAV, resumable uploads and OpenCloud-compatible endpoints. An MCP server gives AI agents access – with limited permissions and a log.
+  - title: Office and editors
+    text: Office documents in Collabora Online, text and Markdown right in the browser. Light or dark, in English and German.
 ---
 
-Mokka Barista is a file server for anyone who wants to host their own files. It consists of small Rust services – files and WebDAV, web interface, thumbnails and search – that run together with Docker Compose.
+Mokka Barista is for anyone who wants to host their own data. Small Rust services for files, web interface, thumbnails and search run together with Docker Compose. An optional sync client keeps a local folder in sync in both directions.
 
-An install script generates the configuration with random secrets, builds the services and starts them. Scripts for updates, backups and restores are included. Exposed to the internet, the server belongs behind a reverse proxy with TLS.
+An install script generates the configuration with random secrets, builds the services and starts them. Scripts for updates, backups and restores are included. Exposed to the internet, the server belongs behind a reverse proxy with TLS – the [documentation](https://thaberkern.github.io/Mokka-Barista/) explains how.
 
 The project is still in development. Mokka Barista is an independent project and is not affiliated with OpenCloud GmbH.
