@@ -29,6 +29,8 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     /** Download-Button, am besten …/releases/latest, damit er immer auf die neueste Version zeigt */
     download: z.string().url().optional(),
+    /** Zeile unter „Installieren“; ohne Angabe „Für macOS und Linux.“ */
+    installLead: z.string().optional(),
     install: z
       .array(z.object({ label: z.string(), code: z.string() }))
       .optional(),
