@@ -5,6 +5,7 @@ export type Lang = keyof typeof languages;
 export const routes = {
   home: { de: '/de/', en: '/en/' },
   projects: { de: '/de/#projekte', en: '/en/#projects' },
+  games: { de: '/de/#spiele', en: '/en/#games' },
   project: { de: '/de/projekte/', en: '/en/projects/' },
   publications: { de: '/de/publikationen/', en: '/en/publications/' },
   imprint: { de: '/de/impressum/', en: '/en/legal-notice/' },
@@ -17,8 +18,9 @@ export const projectUrl = (lang: Lang, slug: string) => `${routes.project[lang]}
 export const ui = {
   de: {
     'site.description':
-      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista und Harbor Mint Admin. Bald auch Bücher und Papers.',
+      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista und Harbor Mint Admin sowie das Rennspiel Oil Slick. Bald auch Bücher und Papers.',
     'nav.projects': 'Projekte',
+    'nav.games': 'Spiele',
     'nav.publications': 'Publikationen',
     'nav.menu': 'Menü',
     'nav.switch': 'Sprache wechseln',
@@ -27,8 +29,10 @@ export const ui = {
     'home.lead':
       'Apps für Sport, Finanzen und Produktivität – entstanden aus echtem Bedarf und hier im Detail vorgestellt.',
     'home.projectsHeading': 'Projekte',
+    'home.gamesHeading': 'Spiele',
     'project.more': 'Mehr über',
     'project.back': 'Alle Projekte',
+    'project.backGames': 'Alle Spiele',
     'project.features': 'Was {title} kann',
     'project.install': 'Installieren',
     'project.installLead': 'Für macOS und Linux.',
@@ -53,8 +57,9 @@ export const ui = {
   },
   en: {
     'site.description':
-      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista and Harbor Mint Admin. Books and papers coming soon.',
+      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista and Harbor Mint Admin, plus the racing game Oil Slick. Books and papers coming soon.',
     'nav.projects': 'Projects',
+    'nav.games': 'Games',
     'nav.publications': 'Publications',
     'nav.menu': 'Menu',
     'nav.switch': 'Switch language',
@@ -63,8 +68,10 @@ export const ui = {
     'home.lead':
       'Apps for sports, finance and productivity – born from real needs and presented here in detail.',
     'home.projectsHeading': 'Projects',
+    'home.gamesHeading': 'Games',
     'project.more': 'About',
     'project.back': 'All projects',
+    'project.backGames': 'All games',
     'project.features': 'What {title} does',
     'project.install': 'Install',
     'project.installLead': 'For macOS and Linux.',

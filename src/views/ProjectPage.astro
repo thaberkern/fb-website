@@ -14,11 +14,11 @@ const { Content } = await render(project);
 const all = await getProjects(lang);
 const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
 ---
-<Base lang={lang} title={d.title} description={d.summary} altPath={projectUrl(other, project.slug)} active="projects">
+<Base lang={lang} title={d.title} description={d.summary} altPath={projectUrl(other, project.slug)} active={d.section}>
   <div class="wrap">
     <section class:list={['hero', `on-${d.ink}`]} style={`background:${d.color}`}>
       <div class="text">
-        <a class="back" href={routes.projects[lang]}>← {t('project.back')}</a>
+        <a class="back" href={routes[d.section][lang]}>← {t(d.section === 'games' ? 'project.backGames' : 'project.back')}</a>
         <div class="pills">
       <span class="pill">{d.category}</span>
       {d.status && <span class="pill status"><span class="dot" aria-hidden="true"></span>{d.status}</span>}

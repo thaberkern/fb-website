@@ -7,11 +7,14 @@ import { getProjects, getPublications } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const projects = await getProjects(lang);
+const all = await getProjects(lang);
+const projects = all.filter((p) => p.data.section === 'projects');
+const games = all.filter((p) => p.data.section === 'games');
 const pubs = await getPublications(lang);
 const other: Lang = lang === 'de' ? 'en' : 'de';
 const [first, ...rest] = projects;
 const projectsId = lang === 'de' ? 'projekte' : 'projects';
+const gamesId = lang === 'de' ? 'spiele' : 'games';
 ---
 <Base lang={lang} altPath={routes.home[other]}>
   <section class="wrap hero">
@@ -27,6 +30,17 @@ const projectsId = lang === 'de' ? 'projekte' : 'projects';
       <ProjectCard project={p} lang={lang} featured={i === rest.length - 1 && rest.length % 2 === 1} />
     ))}
   </section>
+
+  {games.length > 0 && (
+    <section id={gamesId} class="wrap games" aria-labelledby="games-heading">
+      <h2 id="games-heading" class="section-title">{t('home.gamesHeading')}</h2>
+      <div class="grid">
+        {games.map((g, i) => (
+          <ProjectCard project={g} lang={lang} featured={i === games.length - 1 && games.length % 2 === 1} />
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="wrap">
     <a class="pubs" href={routes.publications[lang]}>
@@ -44,6 +58,7 @@ const projectsId = lang === 'de' ? 'projekte' : 'projects';
   h1 { font-size: clamp(44px, 8vw, 84px); line-height: 1.02; letter-spacing: -0.03em; white-space: pre-line; max-width: 1000px; margin: 0 auto; }
   .hero p { margin: 28px auto 0; max-width: 620px; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; scroll-margin-top: 16px; }
+  .games { margin-top: 80px; scroll-margin-top: 16px; }
   @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pubs { margin-top: 80px; margin-bottom: 64px; background: var(--soft); border-radius: var(--radius-lg); padding: 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; transition: background 0.15s; }
@@ -54,6 +69,7 @@ const projectsId = lang === 'de' ? 'projekte' : 'projects';
   @media (max-width: 640px) {
     .hero { text-align: left; padding-top: 40px; padding-bottom: 36px; }
     .hero p { margin-left: 0; }
+    .games { margin-top: 48px; }
     .pubs { padding: 28px 22px; margin-top: 48px; border-radius: 24px; }
     }
 </style>

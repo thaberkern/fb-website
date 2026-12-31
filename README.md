@@ -17,6 +17,7 @@ npm run build    # fertige Seite in dist/
 | Was | Wo |
 |---|---|
 | Projekte | `src/content/projects/de/<slug>.md` und `…/en/<slug>.md` (gleicher Dateiname = gleiches Projekt) |
+| Spiele | wie Projekte, mit `section: games` im Kopf der Datei |
 | Publikationen | `src/content/publications/de/<slug>.md` und `…/en/<slug>.md` |
 | Texte der Oberfläche, „Über mich“ | `src/i18n/ui.ts` |
 | Impressum, Datenschutz | `src/pages/de/impressum.astro`, `…/datenschutz.astro` (und EN) |

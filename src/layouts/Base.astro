@@ -10,7 +10,7 @@ interface Props {
   description?: string;
   /** Pfad derselben Seite in der anderen Sprache */
   altPath: string;
-  active?: 'projects' | 'publications';
+  active?: 'projects' | 'games' | 'publications';
   noindex?: boolean;
 }
 const { lang, title, description, altPath, active, noindex = false } = Astro.props;

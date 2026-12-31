@@ -6,12 +6,13 @@ interface Props {
   lang: Lang;
   /** Pfad derselben Seite in der anderen Sprache */
   altPath: string;
-  active?: 'projects' | 'publications';
+  active?: 'projects' | 'games' | 'publications';
 }
 const { lang, altPath, active } = Astro.props;
 const t = useTranslations(lang);
 const links = [
   { key: 'projects', href: routes.projects[lang], label: t('nav.projects') },
+  { key: 'games', href: routes.games[lang], label: t('nav.games') },
   { key: 'publications', href: routes.publications[lang], label: t('nav.publications') },
 ] as const;
 ---

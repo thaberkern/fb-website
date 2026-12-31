@@ -10,6 +10,9 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    /** Bereich auf der Startseite: Projekte oder Spiele */
+    section: z.enum(['projects', 'games']).default('projects'),
+    /** Reihenfolge innerhalb des Bereichs */
     order: z.number(),
     /** Projektfarbe für Karte und Kopfbereich */
     color: z.string(),
