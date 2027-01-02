@@ -32,6 +32,13 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     /** Download-Button, am besten …/releases/latest, damit er immer auf die neueste Version zeigt */
     download: z.string().url().optional(),
+    /**
+     * Direkte Downloads statt `download`: eigener Abschnitt, in dem der Kaffee-Hinweis vor den Dateien steht.
+     * Die Links enthalten die Version und müssen bei jedem neuen Release angepasst werden.
+     */
+    downloads: z.array(z.object({ label: z.string(), note: z.string(), url: z.string().url() })).min(1).optional(),
+    /** Zeile unter „Herunterladen“, z.B. Version und Hinweis zum ersten Start */
+    downloadLead: z.string().optional(),
     /** Zeile unter „Installieren“; ohne Angabe „Für macOS und Linux.“ */
     installLead: z.string().optional(),
     install: z

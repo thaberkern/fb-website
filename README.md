@@ -43,6 +43,12 @@ links:
 
 Sobald die erste Datei existiert, zeigt die Seite „Publikationen“ sie an, und der Hinweis „Kommt bald“ verschwindet.
 
+### Downloads
+
+`downloads:` im Kopf eines Projekts zeigt einen Abschnitt „Herunterladen“, in dem der Hinweis auf Buy Me a Coffee immer
+vor den Dateien steht. Die Links zeigen auf Dateien eines bestimmten GitHub-Releases. Bei einer neuen Version deshalb
+Links, Version und Dateigröße in der DE- und EN-Datei anpassen (derzeit Men on the Ground und Talwind).
+
 ## Aufbau
 
 - `src/views/` enthält die Seiten, `src/pages/de` und `src/pages/en` binden sie mit der Sprache ein.

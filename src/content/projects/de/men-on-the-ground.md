@@ -8,8 +8,17 @@ category: Echtzeit-Taktik · Browser & Windows
 summary: Echtzeit-Taktik im Zweiten Weltkrieg. Ein kleiner Trupp statt einer Armee, ohne Basisbau und ohne Rohstoffe.
 lead: "Gelände lesen, Feuer bündeln und die eigenen Leute heil nach Hause bringen: Taktik mit einem kleinen Verband im Zweiten Weltkrieg."
 stack: [TypeScript, three.js, Vite, Electron]
-availability: In Entwicklung · nicht öffentlich
-status: In Entwicklung · 0.1
+availability: Open Source · GPL-3.0
+status: Frühe Vorschau · 0.1.1
+repo: https://github.com/thaberkern/men-on-the-ground
+downloads:
+  - label: Windows-Installer
+    note: 64 Bit · EXE · 113 MB
+    url: https://github.com/thaberkern/men-on-the-ground/releases/download/v0.1.1/Men-on-the-Ground-0.1.1-Setup.exe
+  - label: Windows ohne Installation
+    note: 64 Bit · ZIP · 142 MB
+    url: https://github.com/thaberkern/men-on-the-ground/releases/download/v0.1.1/Men-on-the-Ground-0.1.1-Windows.zip
+downloadLead: "Version 0.1.1, eine frühe Vorschau. Das Spiel ist nicht signiert, deshalb kann Windows beim ersten Start warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen."
 image: ../../../assets/projects/motg-normandy.jpg
 imageAlt: Panzer und Infanterie rücken zwischen Hecken und Feldern in der Normandie vor
 gallery:

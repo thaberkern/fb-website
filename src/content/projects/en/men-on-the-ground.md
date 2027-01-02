@@ -8,8 +8,17 @@ category: Real-time tactics · Browser & Windows
 summary: Real-time tactics in the Second World War. A small force instead of an army, with no base building and no resource gathering.
 lead: "Read the terrain, concentrate your fire and bring your people home: tactics with a small force in the Second World War."
 stack: [TypeScript, three.js, Vite, Electron]
-availability: In development · not public
-status: In development · 0.1
+availability: Open source · GPL-3.0
+status: Early preview · 0.1.1
+repo: https://github.com/thaberkern/men-on-the-ground
+downloads:
+  - label: Windows installer
+    note: 64-bit · EXE · 113 MB
+    url: https://github.com/thaberkern/men-on-the-ground/releases/download/v0.1.1/Men-on-the-Ground-0.1.1-Setup.exe
+  - label: Windows, no installation
+    note: 64-bit · ZIP · 142 MB
+    url: https://github.com/thaberkern/men-on-the-ground/releases/download/v0.1.1/Men-on-the-Ground-0.1.1-Windows.zip
+downloadLead: "Version 0.1.1, an early preview. The game is not code-signed, so Windows may show a warning on first start: choose “More info”, then “Run anyway”."
 image: ../../../assets/projects/motg-normandy.jpg
 imageAlt: Tanks and infantry advancing between hedgerows and fields in Normandy
 gallery:

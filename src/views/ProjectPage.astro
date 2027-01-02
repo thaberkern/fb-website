@@ -25,10 +25,11 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     </div>
         <h1 style={`--len:${d.title.length}`}>{d.title}</h1>
         <p class="lead">{d.lead}</p>
-        {(d.download || d.install || d.repo) && (
+        {(d.downloads || d.download || d.install || d.repo) && (
           <div class="actions">
+            {d.downloads && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href="#download">{t('project.download')}</a>}
             {d.download && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href={d.download}>{t('project.download')}</a>}
-            {d.install && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href="#install">{t('project.install')}</a>}
+            {d.install && !d.downloads && <a class:list={['btn', d.ink === 'dark' ? 'btn-dark' : 'btn-light']} href="#install">{t('project.install')}</a>}
             {d.repo && <a class="btn btn-outline" href={d.repo}>{t('project.github')}</a>}
           </div>
         )}
@@ -73,6 +74,33 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     </ul>
   </section>
 
+  {d.downloads && (
+    <section id="download" class="wrap block">
+      <h2 class="section-title">{t('project.downloadHeading', { title: d.title })}</h2>
+      <div class="support">
+        <div>
+          <h3>{t('support.downloadHeading')}</h3>
+          <p>{t('support.downloadText', { title: d.title })}</p>
+        </div>
+        <a class="btn btn-dark" href={supportUrl}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M13 3v2" /></svg>
+          {t('support.button')}
+        </a>
+      </div>
+      <ul class="downloads">
+        {d.downloads.map((f) => (
+          <li>
+            <a href={f.url}>
+              <span><strong>{f.label}</strong><small>{f.note}</small></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {d.downloadLead && <p class="muted">{d.downloadLead}</p>}
+    </section>
+  )}
+
   {d.install && (
     <section id="install" class="wrap block install">
       <div>
@@ -90,7 +118,7 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     </section>
   )}
 
-  {d.repo && (
+  {d.repo && !d.downloads && (
     <section class="wrap block">
       <div class="support">
         <div>
@@ -151,9 +179,16 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
   .label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
   .cmds pre { margin: 0; background: var(--ink); color: #f1f1f4; border-radius: 16px; padding: 18px 22px; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
   .support { background: var(--soft); border-radius: var(--radius-lg); padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
-  .support h2 { font-size: clamp(26px, 3.5vw, 32px); margin-bottom: 10px; }
+  .support h2, .support h3 { font-size: clamp(26px, 3.5vw, 32px); margin-bottom: 10px; }
   .support p { color: var(--muted); max-width: 560px; }
   .support .btn { align-self: center; }
+  .downloads { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .downloads a { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; padding: 22px 28px; border: 1px solid var(--line); border-radius: 24px; transition: border-color 0.2s ease; }
+  .downloads a:hover { border-color: var(--ink); }
+  .downloads strong, .downloads small { display: block; }
+  .downloads strong { font-size: 18px; }
+  .downloads small { font-size: 14px; color: var(--muted); }
+  .downloads svg { flex: none; }
   .facts { border-top: 1px solid var(--line); padding-top: 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; }
   dl { margin: 0; display: flex; flex-wrap: wrap; gap: 20px 48px; }
   dt { font-size: 13px; color: var(--subtle); }
