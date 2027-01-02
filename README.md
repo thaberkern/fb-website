@@ -46,7 +46,11 @@ Sobald die erste Datei existiert, zeigt die Seite „Publikationen“ sie an, un
 ## Aufbau
 
 - `src/views/` enthält die Seiten, `src/pages/de` und `src/pages/en` binden sie mit der Sprache ein.
-- Schriften (Bricolage Grotesque, Inter) werden selbst ausgeliefert – keine Anfragen an Google, kein Tracking.
+- Schriften (Bricolage Grotesque, Inter) werden selbst ausgeliefert – keine Anfragen an Google.
+- **Statistik:** [GoatCounter](https://fantastic-bits.goatcounter.com) ohne Cookies, eingebunden in `src/layouts/Base.astro`.
+  `public/js/count.js` ist eine unveränderte Kopie von `https://gc.zgo.at/count.js`. Der Zählaufruf ist in der CSP in
+  `public/.htaccess` und `deploy/nginx.conf` freigegeben. Aufrufe von localhost werden nicht gezählt; eigene Besuche
+  schaltet `https://www.fantastic-bits.de/de/#toggle-goatcounter` ab (pro Browser).
 - **Sprache:** `/` leitet nach Sprache weiter – zuerst nach der gemerkten Wahl (Cookie `lang`, gesetzt nur beim Klick
   auf DE/EN), sonst nach der bevorzugten Browsersprache (`Accept-Language`), sonst Englisch. Dieselbe Regel steht an drei
   Stellen und muss bei Änderungen überall angepasst werden: `public/.htaccess` (Apache, z.B. goneo),

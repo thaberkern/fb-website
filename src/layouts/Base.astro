@@ -50,5 +50,7 @@ const alternate = new URL(altPath, Astro.site);
       <slot />
     </main>
     <Footer lang={lang} />
+    <!-- GoatCounter: Statistik ohne Cookies; count.js liegt bewusst auf dem eigenen Server -->
+    <script is:inline data-goatcounter="https://fantastic-bits.goatcounter.com/count" async src="/js/count.js"></script>
   </body>
 </html>
