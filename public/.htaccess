@@ -7,11 +7,9 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Optional: http → https und fantastic-bits.de → www.fantastic-bits.de.
-  # Erst aktivieren, wenn HTTPS beim Hoster läuft (bei goneo oft auch per Einstellung im Kundenbereich).
-  # RewriteCond %{HTTPS} !=on [OR]
-  # RewriteCond %{HTTP_HOST} ^fantastic-bits\.de$ [NC]
-  # RewriteRule ^ https://www.fantastic-bits.de%{REQUEST_URI} [R=301,L]
+  # fantastic-bits.de → www.fantastic-bits.de. http → https erledigt goneo selbst (SSL-Einstellung im Kundencenter).
+  RewriteCond %{HTTP_HOST} ^fantastic-bits\.de$ [NC]
+  RewriteRule ^ https://www.fantastic-bits.de%{REQUEST_URI} [R=301,L]
 
   # Startseite "/" nach Sprache weiterleiten (gleiche Regel wie src/pages/index.astro):
   # 1. gemerkte Wahl aus Cookie "lang", 2. bevorzugte Browsersprache, 3. Englisch
