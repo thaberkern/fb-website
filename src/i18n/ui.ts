@@ -21,7 +21,7 @@ export const projectUrl = (lang: Lang, slug: string) => `${routes.project[lang]}
 export const ui = {
   de: {
     'site.description':
-      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista und Harbor Mint Admin sowie die Spiele Oil Slick und Men on the Ground. Bald auch Bücher und Papers.',
+      'Fantastic Bits – Softwareprojekte von Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista und Harbor Mint Admin sowie die Spiele Oil Slick, Men on the Ground und Talwind. Bald auch Bücher und Papers.',
     'nav.projects': 'Projekte',
     'nav.games': 'Spiele',
     'nav.publications': 'Publikationen',
@@ -63,7 +63,7 @@ export const ui = {
   },
   en: {
     'site.description':
-      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista and Harbor Mint Admin, plus the games Oil Slick and Men on the Ground. Books and papers coming soon.',
+      'Fantastic Bits – software projects by Timo Haberkern: Splidz, StockHarbor, TaskMage, SyncOpenCloud, Mokka Barista and Harbor Mint Admin, plus the games Oil Slick, Men on the Ground and Talwind. Books and papers coming soon.',
     'nav.projects': 'Projects',
     'nav.games': 'Games',
     'nav.publications': 'Publications',
