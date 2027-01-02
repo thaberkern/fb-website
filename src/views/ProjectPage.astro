@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { projectUrl, routes, useTranslations, type Lang } from '../i18n/ui';
+import { projectUrl, routes, supportUrl, useTranslations, type Lang } from '../i18n/ui';
 import { getProjects, type Project } from '../lib/content';
 
 interface Props { lang: Lang; project: Project }
@@ -90,6 +90,21 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     </section>
   )}
 
+  {d.repo && (
+    <section class="wrap block">
+      <div class="support">
+        <div>
+          <h2>{t('support.heading', { title: d.title })}</h2>
+          <p>{t('support.text')}</p>
+        </div>
+        <a class="btn btn-dark" href={supportUrl}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M13 3v2" /></svg>
+          {t('support.button')}
+        </a>
+      </div>
+    </section>
+  )}
+
   <section class="wrap block">
     <div class="facts">
       <dl>
@@ -135,6 +150,10 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
   .cmds { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
   .label { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
   .cmds pre { margin: 0; background: var(--ink); color: #f1f1f4; border-radius: 16px; padding: 18px 22px; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
+  .support { background: var(--soft); border-radius: var(--radius-lg); padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+  .support h2 { font-size: clamp(26px, 3.5vw, 32px); margin-bottom: 10px; }
+  .support p { color: var(--muted); max-width: 560px; }
+  .support .btn { align-self: center; }
   .facts { border-top: 1px solid var(--line); padding-top: 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; }
   dl { margin: 0; display: flex; flex-wrap: wrap; gap: 20px 48px; }
   dt { font-size: 13px; color: var(--subtle); }
@@ -150,5 +169,7 @@ const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.lengt
     .block { padding-top: 56px; }
     .intro { font-size: 18px; }
     .features li { padding: 24px; }
+    .support { padding: 28px 22px; border-radius: 24px; }
+    .support .btn { align-self: flex-start; }
   }
 </style>

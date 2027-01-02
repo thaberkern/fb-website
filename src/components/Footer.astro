@@ -1,5 +1,5 @@
 ---
-import { routes, useTranslations, type Lang } from '../i18n/ui';
+import { routes, supportUrl, useTranslations, type Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -10,6 +10,7 @@ const t = useTranslations(lang);
     <ul>
       <li><a href={routes.imprint[lang]}>{t('footer.imprint')}</a></li>
       <li><a href={routes.privacy[lang]}>{t('footer.privacy')}</a></li>
+      <li><a href={supportUrl}>{t('support.button')}</a></li>
       <li><a href="https://github.com/thaberkern">GitHub</a></li>
     </ul>
   </div>

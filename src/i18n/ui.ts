@@ -1,6 +1,9 @@
 export const languages = { de: 'Deutsch', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 
+/** Trinkgeld-Seite; nur als Link eingebunden, ohne Widget oder Skript des Anbieters */
+export const supportUrl = 'https://buymeacoffee.com/fantasticbits';
+
 /** Pfade je Sprache. Ein Schlüssel verbindet die DE- und EN-Version einer Seite. */
 export const routes = {
   home: { de: '/de/', en: '/en/' },
@@ -42,6 +45,9 @@ export const ui = {
     'project.availability': 'Status',
     'project.next': 'Nächstes Projekt',
     'project.screenshot': 'Screenshot folgt',
+    'support.heading': 'Gefällt dir {title}?',
+    'support.text': 'Das Projekt ist frei verfügbar. Mit einem Kaffee kannst du die Weiterentwicklung unterstützen.',
+    'support.button': 'Kaffee ausgeben',
     'pubs.title': 'Bücher & Papers',
     'pubs.lead':
       'Veröffentlichte Bücher und wissenschaftliche Arbeiten – mit Kurzbeschreibung und Links.',
@@ -81,6 +87,9 @@ export const ui = {
     'project.availability': 'Status',
     'project.next': 'Next project',
     'project.screenshot': 'Screenshot coming soon',
+    'support.heading': 'Enjoying {title}?',
+    'support.text': 'The project is freely available. A coffee helps support further development.',
+    'support.button': 'Buy me a coffee',
     'pubs.title': 'Books & papers',
     'pubs.lead': 'Published books and research papers – with a short summary and links.',
     'pubs.teaser': 'Published books and research papers will be listed here soon.',
